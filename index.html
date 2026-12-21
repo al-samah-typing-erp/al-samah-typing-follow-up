@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Samah Typing Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { background: #f8fafc; color: #0f172a; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .status-pill { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 9999px; white-space: nowrap; }
+    .row-done { background-color: #f0fdf4; }
+    @media print {
+      aside, header, .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="flex min-h-screen items-center justify-center px-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div class="mb-6 flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500 text-white">
+          <i data-lucide="file-check-2" class="h-6 w-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">Al Samah Typing</h1>
+          <p class="text-xs text-slate-500">Main Branch • Abu Dhabi</p>
+        </div>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <div id="loginError" class="hidden rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"></div>
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-700">Email</label>
+          <input id="loginEmail" type="email" required placeholder="staff@alsamahtyping.ae"
+            class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-700">Password</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••"
+            class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100" />
+        </div>
+        <button id="loginBtn" type="submit"
+          class="flex w-full items-center justify-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700">
+          <i data-lucide="lock" class="h-4 w-4"></i> Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP VIEW -->
+  <div id="appView" class="hidden min-h-screen lg:flex">
+    <!-- Sidebar -->
+    <aside class="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
+      <div class="flex items-center gap-2.5 border-b border-slate-100 px-5 py-4">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500 text-white">
+          <i data-lucide="file-check-2" class="h-5 w-5"></i>
+        </div>
+        <span class="text-base font-bold tracking-tight text-slate-900">Al Samah</span>
+      </div>
+      <div class="px-4 py-4">
+        <p class="mb-2 px-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Workspace</p>
+        <div class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
+          <div class="flex h-7 w-7 items-center justify-center rounded-md bg-sky-600 text-xs font-bold text-white">M</div>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-xs font-semibold text-slate-800">Main Branch</p>
+            <p class="text-[11px] text-slate-500">Abu Dhabi • Live</p>
+          </div>
+        </div>
+      </div>
+      <nav id="sideNav" class="flex-1 space-y-1 px-3">
+        <p class="mb-2 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Menu</p>
+        <button data-tab="dashboard" class="nav-btn flex w-full items-center gap-3 rounded-lg bg-sky-50 px-3 py-2 text-sm font-medium text-sky-700"><i data-lucide="layout-dashboard" class="h-4 w-4"></i> Dashboard</button>
+        <button data-tab="applications" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"><i data-lucide="file-text" class="h-4 w-4"></i> Applications</button>
+        <button data-tab="customers" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"><i data-lucide="users" class="h-4 w-4"></i> Customers</button>
+        <button data-tab="reminders" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"><i data-lucide="bell" class="h-4 w-4"></i> Reminders & Expiry</button>
+        <button data-tab="notes" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"><i data-lucide="sticky-note" class="h-4 w-4"></i> Future Works</button>
+        <button data-tab="accounts" id="navAccountsBtn" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"><i data-lucide="wallet" class="h-4 w-4"></i> Accounts (AED)</button>
+        <button data-tab="reports" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"><i data-lucide="bar-chart-3" class="h-4 w-4"></i> Reports & Export</button>
+      </nav>
+      <div class="border-t border-slate-100 p-3">
+        <button id="signOutBtn" class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-rose-50 hover:text-rose-700">
+          <i data-lucide="log-out" class="h-4 w-4"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3">
+        <input id="globalSearch" type="search" placeholder="Search applicant, company, app no, phone..."
+          class="w-full max-w-sm rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm outline-none focus:border-sky-500 focus:bg-white" />
+        <div class="flex items-center gap-3">
+          <button id="exportCsvBtn" class="hidden items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 sm:inline-flex">
+            <i data-lucide="download" class="h-3.5 w-3.5"></i> Export CSV
+          </button>
+          <div class="flex items-center gap-2.5">
+            <div id="userAvatar" class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-700">AS</div>
+            <div class="hidden sm:block">
+              <p id="userNameLabel" class="text-xs font-semibold text-slate-900">Staff</p>
+              <p id="userRoleLabel" class="text-[10px] uppercase text-slate-500">employee</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Tabs -->
+      <div class="no-print flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2 lg:hidden">
+        <button data-tab="dashboard" class="m-tab rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-700">Dashboard</button>
+        <button data-tab="applications" class="m-tab rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600">Apps</button>
+        <button data-tab="customers" class="m-tab rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600">Customers</button>
+        <button data-tab="reminders" class="m-tab rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600">Reminders</button>
+        <button data-tab="notes" class="m-tab rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600">Notes</button>
+        <button data-tab="accounts" id="mAccountsBtn" class="m-tab rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600">Accounts</button>
+        <button data-tab="reports" class="m-tab rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600">Reports</button>
+      </div>
+
+      <main class="flex-1 space-y-6 p-5">
+        <!-- TAB: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 id="greetingHeading" class="text-2xl font-bold tracking-tight text-slate-900">Good Morning!</h1>
+              <p class="text-sm text-slate-500">Live Firestore overview for Al Samah Typing Management.</p>
+            </div>
+            <button id="openNewAppBtnDash" class="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-700">
+              <i data-lucide="plus" class="h-4 w-4"></i> Add Application
+            </button>
+          </div>
+          <div id="kpiGrid" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"></div>
+
+          <!-- Clickable 7-Status Breakdown Bar -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <p class="mb-2.5 text-xs font-semibold text-slate-600">Workflow Status Breakdown (click to filter)</p>
+            <div id="statusBreakdownBar" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="grid gap-4 lg:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-2">
+              <h2 class="mb-3 text-sm font-semibold text-slate-900">Recent Applications</h2>
+              <div id="dashRecentList" class="divide-y divide-slate-100 text-sm"></div>
+            </div>
+            <div class="space-y-4">
+              <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <h2 class="mb-3 text-sm font-semibold text-slate-900">Today's Follow-Ups</h2>
+                <div id="dashTodayFollowUps" class="space-y-2 text-sm"></div>
+              </div>
+              <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
+                <h2 class="mb-3 text-sm font-semibold text-amber-900">Expiring Documents (≤ 30 Days)</h2>
+                <div id="dashExpiringList" class="space-y-2 text-sm"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: APPLICATIONS -->
+        <section id="tab-applications" class="tab-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filterStatus" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium">
+                <option value="ALL">All Statuses</option>
+                <option value="RECEIVED">RECEIVED</option>
+                <option value="IN PROGRESS">IN PROGRESS</option>
+                <option value="RETURNED">RETURNED</option>
+                <option value="APPROVED">APPROVED</option>
+                <option value="CARD PRINTED">CARD PRINTED</option>
+                <option value="DONE">DONE</option>
+                <option value="COLLECTED">COLLECTED</option>
+              </select>
+              <select id="filterPriority" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium">
+                <option value="ALL">All Priorities</option>
+                <option value="HIGH">HIGH</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="LOW">LOW</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex rounded-lg border border-slate-200 bg-white p-0.5">
+                <button id="viewListBtn" class="rounded-md bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700">List</button>
+                <button id="viewGridBtn" class="rounded-md px-2.5 py-1 text-xs font-medium text-slate-600">Grid</button>
+              </div>
+              <button id="openNewAppBtn" class="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700">
+                <i data-lucide="plus" class="h-3.5 w-3.5"></i> New
+              </button>
+            </div>
+          </div>
+          <div id="appsContainer"></div>
+        </section>
+
+        <!-- TAB: CUSTOMERS -->
+        <section id="tab-customers" class="tab-panel hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-slate-900">Customers</h2>
+            <button id="openNewCustBtn" class="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700">
+              <i data-lucide="plus" class="h-3.5 w-3.5"></i> Add Customer
+            </button>
+          </div>
+          <div id="customersList" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <!-- TAB: REMINDERS -->
+        <section id="tab-reminders" class="tab-panel hidden space-y-5">
+          <div class="grid gap-4 lg:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h2 class="mb-3 text-sm font-semibold text-slate-900">Follow-Up Queue (Overdue / Today / Upcoming)</h2>
+              <div id="followUpQueue" class="space-y-2.5"></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h2 class="mb-3 text-sm font-semibold text-slate-900">Expiry Watchlist (≤ 30 Days)</h2>
+              <div id="expiryQueue" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: FUTURE WORKS & NOTES (QUICK-ADD BAR) -->
+        <section id="tab-notes" class="tab-panel hidden space-y-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Future Works & Notes</h2>
+            <p class="text-xs text-slate-500">Type a note and press Enter — no popup form needed.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+            <form id="quickNoteForm" class="space-y-3">
+              <div class="flex gap-2">
+                <input id="quickNoteInput" type="text" required placeholder="Type a future work or note and press Enter..."
+                  class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-sky-500 focus:bg-white" />
+                <button type="submit" class="rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-700">+ Add</button>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-medium text-slate-400">Remind:</span>
+                  <button type="button" data-qdate="0" class="qdate-btn rounded-full border border-slate-200 px-2.5 py-1 text-slate-600 hover:bg-sky-50 hover:text-sky-700">Today</button>
+                  <button type="button" data-qdate="1" class="qdate-btn rounded-full border border-slate-200 px-2.5 py-1 text-slate-600 hover:bg-sky-50 hover:text-sky-700">Tomorrow</button>
+                  <button type="button" data-qdate="7" class="qdate-btn rounded-full border border-slate-200 px-2.5 py-1 text-slate-600 hover:bg-sky-50 hover:text-sky-700">Next Week</button>
+                  <button type="button" data-qdate="30" class="qdate-btn rounded-full border border-slate-200 px-2.5 py-1 text-slate-600 hover:bg-sky-50 hover:text-sky-700">+1 Month</button>
+                  <input id="quickNoteDate" type="date" class="rounded-lg border border-slate-200 px-2 py-1 text-xs text-slate-600" />
+                </div>
+                <label class="flex cursor-pointer items-center gap-1.5 font-medium text-slate-600">
+                  <input id="quickNotePin" type="checkbox" class="rounded border-slate-300 text-sky-600" /> Pin to top
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5 text-[11px]">
+                <span class="font-medium text-slate-400">Quick fill:</span>
+                <button type="button" class="qtpl-btn rounded-md bg-slate-100 px-2 py-1 text-slate-700 hover:bg-sky-50 hover:text-sky-700">Renewal Reminder: </button>
+                <button type="button" class="qtpl-btn rounded-md bg-slate-100 px-2 py-1 text-slate-700 hover:bg-sky-50 hover:text-sky-700">Call for Docs: </button>
+                <button type="button" class="qtpl-btn rounded-md bg-slate-100 px-2 py-1 text-slate-700 hover:bg-sky-50 hover:text-sky-700">Send Quote: </button>
+                <button type="button" class="qtpl-btn rounded-md bg-slate-100 px-2 py-1 text-slate-700 hover:bg-sky-50 hover:text-sky-700">Check Portal: </button>
+                <button type="button" class="qtpl-btn rounded-md bg-slate-100 px-2 py-1 text-slate-700 hover:bg-sky-50 hover:text-sky-700">Follow-Up Payment: </button>
+              </div>
+            </form>
+          </div>
+          <div id="notesGrid" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <!-- TAB: ACCOUNTS (AED — EXACT FILS MATH) -->
+        <section id="tab-accounts" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Accounts (AED)</h2>
+              <p class="text-xs text-slate-500">Tracked separately from application status using exact integer fils arithmetic.</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="openNewPaymentBtn" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700">+ Record Payment</button>
+              <button id="openNewExpenseBtn" class="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700">+ Record Expense</button>
+            </div>
+          </div>
+          <div id="accountsSummary" class="grid gap-4 sm:grid-cols-3"></div>
+          <div class="grid gap-4 lg:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-3 text-sm font-semibold text-slate-900">Payments Received</h3>
+              <div id="paymentsList" class="divide-y divide-slate-100 text-xs"></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-3 text-sm font-semibold text-slate-900">Office Expenses</h3>
+              <div id="expensesList" class="divide-y divide-slate-100 text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: REPORTS & EXPORT -->
+        <section id="tab-reports" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Reports & Export</h2>
+              <p class="text-xs text-slate-500">Live operational summary from Firestore.</p>
+            </div>
+            <div class="no-print flex gap-2">
+              <button id="printReportBtn" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Print Report</button>
+              <button id="reportExportCsvBtn" class="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700">Export CSV</button>
+            </div>
+          </div>
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-3 text-sm font-semibold text-slate-900">By Status</h3>
+              <div id="reportByStatus" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-3 text-sm font-semibold text-slate-900">By Work Type</h3>
+              <div id="reportByWorkType" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-3 text-sm font-semibold text-slate-900">By Staff</h3>
+              <div id="reportByStaff" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: APPLICATION FORM -->
+  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4">
+    <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 id="appModalTitle" class="text-base font-bold text-slate-900">New Application</h3>
+        <button data-close="appModal" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <form id="appForm" class="grid gap-3 sm:grid-cols-2">
+        <input type="hidden" id="appId" />
+        <div><label class="text-xs font-medium text-slate-600">Date</label><input id="appDate" type="date" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Company / Sponsor *</label><input id="appCompany" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Applicant Name *</label><input id="appApplicant" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Application / MB / DW No</label><input id="appNo" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Work Type *</label><input id="appWorkType" required placeholder="e.g. RENEW EID" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Phone / WhatsApp</label><input id="appPhone" placeholder="05xxxxxxxx" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div>
+          <label class="text-xs font-medium text-slate-600">Status</label>
+          <select id="appStatus" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm">
+            <option>RECEIVED</option><option>IN PROGRESS</option><option>RETURNED</option><option>APPROVED</option><option>CARD PRINTED</option><option>DONE</option><option>COLLECTED</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-medium text-slate-600">Priority</label>
+          <select id="appPriority" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm">
+            <option>HIGH</option><option selected>MEDIUM</option><option>LOW</option>
+          </select>
+        </div>
+        <div><label class="text-xs font-medium text-slate-600">Waiting On</label><input id="appWaitingOn" placeholder="Client Docs / MOHRE / Sponsor" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Follow-Up Date</label><input id="appFollowUp" type="date" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Expiry Date (Visa/EID/License)</label><input id="appExpiry" type="date" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-medium text-slate-600">Remarks</label><textarea id="appRemarks" rows="2" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"></textarea></div>
+        <div class="mt-2 flex justify-end gap-2 sm:col-span-2">
+          <button type="button" data-close="appModal" class="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700">Cancel</button>
+          <button type="submit" class="rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-700">Save Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOMER FORM -->
+  <div id="custModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Add Customer</h3>
+        <button data-close="custModal" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <form id="custForm" class="space-y-3">
+        <div><label class="text-xs font-medium text-slate-600">Company / Name *</label><input id="custCompany" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Contact Person</label><input id="custContact" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Phone / WhatsApp</label><input id="custPhone" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Email</label><input id="custEmail" type="email" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="custModal" class="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700">Cancel</button>
+          <button type="submit" class="rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-700">Save Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PAYMENT FORM -->
+  <div id="paymentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Record Payment (AED)</h3>
+        <button data-close="paymentModal" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <form id="paymentForm" class="space-y-3">
+        <div><label class="text-xs font-medium text-slate-600">Customer / Company *</label><input id="payCustomer" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-xs font-medium text-slate-600">Amount (AED) *</label><input id="payAmount" type="number" step="0.01" min="0" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+          <div><label class="text-xs font-medium text-slate-600">Date</label><input id="payDate" type="date" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        </div>
+        <div><label class="text-xs font-medium text-slate-600">Method</label><select id="payMethod" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"><option>CASH</option><option>CARD</option><option>BANK TRANSFER</option><option>ONLINE</option></select></div>
+        <div><label class="text-xs font-medium text-slate-600">Reference / Note</label><input id="payRef" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="paymentModal" class="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700">Cancel</button>
+          <button type="submit" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700">Save Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPENSE FORM -->
+  <div id="expenseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Record Expense (AED)</h3>
+        <button data-close="expenseModal" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <form id="expenseForm" class="space-y-3">
+        <div><label class="text-xs font-medium text-slate-600">Description *</label><input id="expDesc" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-xs font-medium text-slate-600">Amount (AED) *</label><input id="expAmount" type="number" step="0.01" min="0" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+          <div><label class="text-xs font-medium text-slate-600">Date</label><input id="expDate" type="date" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        </div>
+        <div><label class="text-xs font-medium text-slate-600">Category</label><select id="expCat" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"><option>OFFICE</option><option>UTILITIES</option><option>PRINTING</option><option>SALARY</option><option>OTHER</option></select></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="expenseModal" class="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700">Cancel</button>
+          <button type="submit" class="rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: WHATSAPP PREVIEW -->
+  <div id="waModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900">WhatsApp Message Preview</h3>
+        <button data-close="waModal" class="rounded p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <p id="waTarget" class="mb-2 text-xs text-slate-500"></p>
+      <textarea id="waText" rows="4" class="w-full rounded-lg border border-slate-200 p-2.5 text-xs outline-none focus:border-emerald-500"></textarea>
+      <div class="mt-3 flex justify-end gap-2">
+        <button data-close="waModal" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700">Cancel</button>
+        <button id="waSendBtn" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700">Open WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER: HISTORY -->
+  <div id="historyDrawer" class="fixed inset-0 z-50 hidden justify-end bg-slate-900/40">
+    <div class="h-full w-full max-w-sm overflow-y-auto bg-white p-5 shadow-xl">
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Application History</h3>
+          <p id="historyTitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button id="closeHistoryBtn" class="rounded p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <div id="historyList" class="space-y-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-medium text-white shadow-lg"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAlSvaErO-wP6z1z5j5P1HjqGwhWt5XALQ",
+      authDomain: "al-samah-typing.firebaseapp.com",
+      projectId: "al-samah-typing",
+      storageBucket: "al-samah-typing.firebasestorage.app",
+      messagingSenderId: "965096522794",
+      appId: "1:965096522794:web:42ecc7372d2c31fb8def53"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let userProfile = null;
+    let appsData = [];
+    let notesData = [];
+    let customersData = [];
+    let paymentsData = [];
+    let expensesData = [];
+    let viewMode = "list";
+    let unsubs = [];
+    let waPhoneActive = "";
+
+    const STATUSES = ["RECEIVED","IN PROGRESS","RETURNED","APPROVED","CARD PRINTED","DONE","COLLECTED"];
+    const STATUS_COLORS = {
+      "RECEIVED": "bg-slate-100 text-slate-700",
+      "IN PROGRESS": "bg-sky-100 text-sky-700",
+      "RETURNED": "bg-rose-100 text-rose-700",
+      "APPROVED": "bg-emerald-100 text-emerald-700",
+      "CARD PRINTED": "bg-indigo-100 text-indigo-700",
+      "DONE": "bg-green-100 text-green-800",
+      "COLLECTED": "bg-teal-100 text-teal-800"
+    };
+    const PRIORITY_COLORS = {
+      "HIGH": "bg-rose-50 text-rose-700 border-rose-200",
+      "MEDIUM": "bg-amber-50 text-amber-700 border-amber-200",
+      "LOW": "bg-slate-50 text-slate-600 border-slate-200"
+    };
+
+    const fmtAED = (fils) => `AED ${(Number(fils || 0) / 100).toFixed(2)}`;
+    const toFils = (aedStr) => Math.round(Number(aedStr || 0) * 100);
+    const todayISO = () => new Date().toISOString().slice(0, 10);
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function normalizeUaePhone(raw) {
+      const d = (raw || "").replace(/\D/g, "");
+      if (!d) return "";
+      if (d.startsWith("971")) return d;
+      if (d.startsWith("0")) return "971" + d.slice(1);
+      return "971" + d;
+    }
+
+    function openWaModal(item) {
+      waPhoneActive = normalizeUaePhone(item.phone);
+      document.getElementById("waTarget").textContent = `To: ${item.phone || "No phone saved"}`;
+      let msg = `Hi ${item.applicantName || item.companyName}, update on your ${item.workType} (${item.appNo || "Pending Ref"}): Status is ${item.status} — Al Samah Typing.`;
+      if (item.status === "RETURNED") msg = `Hi ${item.applicantName || item.companyName}, your ${item.workType} application was RETURNED. Please share the required update/document so we can resubmit — Al Samah Typing.`;
+      if (["CARD PRINTED", "DONE", "APPROVED"].includes(item.status)) msg = `Hi ${item.applicantName || item.companyName}, your ${item.workType} is ${item.status} and ready at Al Samah Typing (Tourist Club, near Nehal Hotel).`;
+      document.getElementById("waText").value = msg;
+      openModal("waModal");
+    }
+
+    function launchPortal(appNo) {
+      if (!appNo) return toast("No application number to copy.");
+      navigator.clipboard?.writeText(appNo);
+      const url = appNo.toUpperCase().startsWith("MB") ? "https://inquiry.mohre.gov.ae/" : "https://smartservices.icp.gov.ae/";
+      toast(`Copied ${appNo} & opening portal...`);
+      window.open(url, "_blank");
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+    document.querySelectorAll("[data-close]").forEach(btn => btn.onclick = () => closeModal(btn.dataset.close));
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        const a = b.dataset.tab === tab;
+        b.classList.toggle("bg-sky-50", a);
+        b.classList.toggle("text-sky-700", a);
+        b.classList.toggle("text-slate-600", !a);
+      });
+      document.querySelectorAll(".m-tab").forEach(b => {
+        const a = b.dataset.tab === tab;
+        b.classList.toggle("bg-sky-50", a);
+        b.classList.toggle("text-sky-700", a);
+        b.classList.toggle("text-slate-600", !a);
+      });
+      lucide.createIcons();
+    }
+    document.querySelectorAll("[data-tab]").forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
+
+    // Auth
+    document.getElementById("loginForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("loginError");
+      errEl.classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value);
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      }
+    };
+    document.getElementById("signOutBtn").onclick = () => signOut(auth);
+
+    onAuthStateChanged(auth, async (user) => {
+      unsubs.forEach(u => u());
+      unsubs = [];
+      if (!user) {
+        currentUser = null;
+        document.getElementById("loginView").classList.remove("hidden");
+        document.getElementById("appView").classList.add("hidden");
+        lucide.createIcons();
+        return;
+      }
+      const pSnap = await getDoc(doc(db, "users", user.uid));
+      if (!pSnap.exists() || !pSnap.data().isActive) {
+        await signOut(auth);
+        const errEl = document.getElementById("loginError");
+        errEl.textContent = "Account is inactive or not registered in /users collection.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      currentUser = user;
+      userProfile = pSnap.data();
+      document.getElementById("userNameLabel").textContent = userProfile.name || user.email;
+      document.getElementById("userRoleLabel").textContent = userProfile.role || "employee";
+      document.getElementById("userAvatar").textContent = (userProfile.name || "AS").slice(0, 2).toUpperCase();
+      document.getElementById("greetingHeading").textContent = `Good Morning, ${(userProfile.name || "Team").split(" ")[0]}!`;
+
+      const canSeeAccounts = userProfile.role === "admin" || userProfile.role === "manager";
+      document.getElementById("navAccountsBtn").classList.toggle("hidden", !canSeeAccounts);
+      document.getElementById("mAccountsBtn").classList.toggle("hidden", !canSeeAccounts);
+
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+
+      unsubs.push(onSnapshot(query(collection(db, "applications"), orderBy("createdAt", "desc")), snap => {
+        appsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }));
+      unsubs.push(onSnapshot(query(collection(db, "notes"), orderBy("createdAt", "desc")), snap => {
+        notesData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderNotes();
+      }));
+      unsubs.push(onSnapshot(query(collection(db, "customers"), orderBy("createdAt", "desc")), snap => {
+        customersData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderCustomers();
+      }));
+      if (canSeeAccounts) {
+        unsubs.push(onSnapshot(query(collection(db, "payments"), orderBy("createdAt", "desc")), snap => {
+          paymentsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAccounts();
+        }));
+        unsubs.push(onSnapshot(query(collection(db, "expenses"), orderBy("createdAt", "desc")), snap => {
+          expensesData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAccounts();
+        }));
+      }
+      lucide.createIcons();
+    });
+
+    function filteredApps() {
+      const q = (document.getElementById("globalSearch").value || "").toLowerCase();
+      const st = document.getElementById("filterStatus").value;
+      const pr = document.getElementById("filterPriority").value;
+      return appsData.filter(a => {
+        if (st !== "ALL" && a.status !== st) return false;
+        if (pr !== "ALL" && a.priority !== pr) return false;
+        if (q) {
+          const hay = `${a.companyName} ${a.applicantName} ${a.appNo} ${a.workType} ${a.phone}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderApps();
+      renderReminders();
+      renderReports();
+      lucide.createIcons();
+    }
+
+    function renderDashboard() {
+      const total = appsData.length;
+      const active = appsData.filter(a => !["DONE", "COLLECTED"].includes(a.status)).length;
+      const done = appsData.filter(a => ["DONE", "COLLECTED"].includes(a.status)).length;
+      const returned = appsData.filter(a => a.status === "RETURNED").length;
+      const high = appsData.filter(a => a.priority === "HIGH" && !["DONE", "COLLECTED"].includes(a.status)).length;
+      const kpis = [
+        { label: "Total Applications", val: total, sub: "All time records", icon: "file-text" },
+        { label: "Active Tasks", val: active, sub: "In workflow", icon: "clock" },
+        { label: "Completed", val: done, sub: "Done & collected", icon: "check-circle-2" },
+        { label: "Returned / Action", val: returned, sub: `${high} high priority`, icon: "alert-triangle" }
+      ];
+      document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div class="mb-3 flex items-center justify-between text-slate-500">
+            <span class="text-xs font-medium">${k.label}</span>
+            <i data-lucide="${k.icon}" class="h-4 w-4 text-sky-600"></i>
+          </div>
+          <p class="text-3xl font-bold text-slate-900">${k.val}</p>
+          <p class="mt-2 text-xs text-slate-500">${k.sub}</p>
+        </div>`).join("");
+
+      document.getElementById("statusBreakdownBar").innerHTML = STATUSES.map(s => {
+        const cnt = appsData.filter(a => a.status === s).length;
+        return `<button data-jump-status="${s}" class="status-pill ${STATUS_COLORS[s]} border border-slate-200/70 hover:opacity-80">${s}: <strong>${cnt}</strong></button>`;
+      }).join("");
+      document.querySelectorAll("[data-jump-status]").forEach(b => b.onclick = () => {
+        document.getElementById("filterStatus").value = b.dataset.jumpStatus;
+        renderApps();
+        switchTab("applications");
+      });
+
+      const recent = appsData.slice(0, 5);
+      document.getElementById("dashRecentList").innerHTML = recent.length
+        ? recent.map(a => `
+          <div class="flex items-center justify-between gap-2 py-2.5">
+            <div class="min-w-0">
+              <p class="truncate font-semibold text-slate-800">${a.applicantName || "-"} <span class="font-normal text-slate-400">• ${a.companyName}</span></p>
+              <p class="text-xs text-slate-500">${a.workType} ${a.appNo ? `• ${a.appNo}` : ""}</p>
+            </div>
+            <span class="status-pill ${STATUS_COLORS[a.status] || "bg-slate-100"}">${a.status}</span>
+          </div>`).join("")
+        : `<p class="py-4 text-xs text-slate-400">No applications yet. Click "Add Application" to start.</p>`;
+
+      const today = todayISO();
+      const due = appsData.filter(a => a.followUpDate && a.followUpDate <= today && !["DONE", "COLLECTED"].includes(a.status));
+      document.getElementById("dashTodayFollowUps").innerHTML = due.length
+        ? due.map(a => `
+          <div class="rounded-xl border border-slate-100 bg-slate-50 p-3">
+            <p class="text-xs font-semibold text-slate-800">${a.applicantName} (${a.workType})</p>
+            <p class="text-[11px] ${a.followUpDate < today ? "font-semibold text-rose-600" : "text-slate-600"}">Due: ${a.followUpDate}</p>
+          </div>`).join("")
+        : `<p class="text-xs text-slate-400">All caught up for today.</p>`;
+
+      const in30 = new Date(); in30.setDate(in30.getDate() + 30);
+      const cut = in30.toISOString().slice(0, 10);
+      const exp = appsData.filter(a => a.expiryDate && a.expiryDate <= cut).sort((a,b) => a.expiryDate.localeCompare(b.expiryDate));
+      document.getElementById("dashExpiringList").innerHTML = exp.length
+        ? exp.slice(0, 4).map(a => `
+          <div class="rounded-xl border border-amber-200 bg-white p-2.5">
+            <p class="text-xs font-semibold text-slate-800">${a.applicantName} • ${a.workType}</p>
+            <p class="text-[11px] font-semibold text-amber-700">Expires: ${a.expiryDate}</p>
+          </div>`).join("")
+        : `<p class="text-xs text-amber-800/70">No documents expiring in 30 days.</p>`;
+    }
+
+    function renderApps() {
+      const list = filteredApps();
+      const container = document.getElementById("appsContainer");
+      if (!list.length) {
+        container.innerHTML = `<div class="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-400">No matching applications.</div>`;
+        return;
+      }
+      if (viewMode === "list") {
+        container.innerHTML = `
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+            <table class="w-full text-left text-xs">
+              <thead class="border-b border-slate-200 bg-slate-50 text-[11px] uppercase text-slate-500">
+                <tr>
+                  <th class="px-3 py-3">Date</th><th class="px-3 py-3">Company</th><th class="px-3 py-3">Applicant</th>
+                  <th class="px-3 py-3">App No</th><th class="px-3 py-3">Work Type</th><th class="px-3 py-3">Priority</th>
+                  <th class="px-3 py-3">Status</th><th class="px-3 py-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${list.map(a => `
+                  <tr class="${["DONE","COLLECTED"].includes(a.status) ? "row-done" : "hover:bg-slate-50"}">
+                    <td class="whitespace-nowrap px-3 py-2.5 text-slate-500">${a.date || ""}</td>
+                    <td class="px-3 py-2.5 font-semibold text-slate-800">${a.companyName || ""}</td>
+                    <td class="px-3 py-2.5 text-slate-700">${a.applicantName || ""}</td>
+                    <td class="whitespace-nowrap px-3 py-2.5 font-mono text-[11px]">
+                      ${a.appNo ? `<button data-portal="${a.appNo}" class="text-sky-700 hover:underline">${a.appNo}</button>` : "-"}
+                    </td>
+                    <td class="px-3 py-2.5 text-slate-700">${a.workType || ""}${a.waitingOn ? `<div class="text-[10px] text-amber-700">Waiting: ${a.waitingOn}</div>` : ""}</td>
+                    <td class="px-3 py-2.5"><span class="rounded border px-1.5 py-0.5 text-[10px] font-semibold ${PRIORITY_COLORS[a.priority] || ""}">${a.priority}</span></td>
+                    <td class="px-3 py-2.5">
+                      <select data-status-id="${a.id}" class="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] font-semibold ${STATUS_COLORS[a.status] || ""}">
+                        ${STATUSES.map(s => `<option value="${s}" ${a.status === s ? "selected" : ""}>${s}</option>`).join("")}
+                      </select>
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-2.5">
+                      <div class="flex items-center gap-1">
+                        <button data-wa="${a.id}" title="WhatsApp" class="rounded p-1 text-emerald-600 hover:bg-emerald-50"><i data-lucide="message-circle" class="h-3.5 w-3.5"></i></button>
+                        <button data-clone="${a.id}" title="Clone" class="rounded p-1 text-sky-600 hover:bg-sky-50"><i data-lucide="copy" class="h-3.5 w-3.5"></i></button>
+                        <button data-hist="${a.id}" title="History" class="rounded p-1 text-indigo-600 hover:bg-indigo-50"><i data-lucide="history" class="h-3.5 w-3.5"></i></button>
+                        <button data-edit="${a.id}" title="Edit" class="rounded p-1 text-slate-600 hover:bg-slate-100"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                        ${userProfile?.role !== "employee" ? `<button data-del="${a.id}" title="Delete" class="rounded p-1 text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>` : ""}
+                      </div>
+                    </td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      } else {
+        container.innerHTML = `
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            ${list.map(a => `
+              <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs ${["DONE","COLLECTED"].includes(a.status) ? "ring-1 ring-emerald-200" : ""}">
+                <div class="mb-2 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">${a.applicantName || a.companyName}</p>
+                    <p class="text-xs text-slate-500">${a.companyName}</p>
+                  </div>
+                  <span class="status-pill ${STATUS_COLORS[a.status] || ""}">${a.status}</span>
+                </div>
+                <p class="text-xs font-medium text-slate-700">${a.workType}</p>
+                <div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+                  <span class="rounded border px-1.5 py-0.5 font-semibold ${PRIORITY_COLORS[a.priority] || ""}">${a.priority}</span>
+                  ${a.appNo ? `<button data-portal="${a.appNo}" class="rounded bg-sky-50 px-1.5 py-0.5 font-mono text-sky-700">${a.appNo}</button>` : ""}
+                  ${a.followUpDate ? `<span class="rounded bg-slate-100 px-1.5 py-0.5 text-slate-600">FU: ${a.followUpDate}</span>` : ""}
+                </div>
+                <div class="mt-3 flex items-center justify-end gap-1 border-t border-slate-100 pt-2">
+                  <button data-wa="${a.id}" class="rounded-lg bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700">WhatsApp</button>
+                  <button data-clone="${a.id}" class="rounded-lg bg-sky-50 px-2 py-1 text-[11px] font-semibold text-sky-700">Clone</button>
+                  <button data-hist="${a.id}" class="rounded-lg bg-indigo-50 px-2 py-1 text-[11px] font-semibold text-indigo-700">History</button>
+                  <button data-edit="${a.id}" class="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-700">Edit</button>
+                </div>
+              </div>`).join("")}
+          </div>`;
+      }
+      bindAppRowActions();
+    }
+
+    function bindAppRowActions() {
+      document.querySelectorAll("[data-portal]").forEach(b => b.onclick = () => launchPortal(b.dataset.portal));
+      document.querySelectorAll("[data-wa]").forEach(b => b.onclick = () => {
+        const item = appsData.find(x => x.id === b.dataset.wa);
+        if (item) openWaModal(item);
+      });
+      document.querySelectorAll("[data-hist]").forEach(b => b.onclick = async () => {
+        const a = appsData.find(x => x.id === b.dataset.hist);
+        if (!a) return;
+        document.getElementById("historyTitle").textContent = `${a.applicantName} • ${a.companyName}`;
+        document.getElementById("historyList").innerHTML = `<p class="text-slate-400">Loading...</p>`;
+        const dr = document.getElementById("historyDrawer");
+        dr.classList.remove("hidden"); dr.classList.add("flex");
+        const snap = await getDocs(query(collection(db, "applications", a.id, "history"), orderBy("createdAt", "desc")));
+        const rows = snap.docs.map(d => d.data());
+        document.getElementById("historyList").innerHTML = rows.length
+          ? rows.map(r => `<div class="rounded-xl border border-slate-100 bg-slate-50 p-3"><p class="font-semibold text-slate-800">${r.previousValue || r.previousStatus || "NEW"} → ${r.newValue || r.newStatus}</p><p class="mt-1 text-[11px] text-slate-500">By ${r.changedBy || "Staff"}</p></div>`).join("")
+          : `<p class="text-slate-400">No history entries yet.</p>`;
+      });
+      document.querySelectorAll("[data-clone]").forEach(b => b.onclick = async () => {
+        const item = appsData.find(x => x.id === b.dataset.clone);
+        if (!item) return;
+        await addDoc(collection(db, "applications"), {
+          date: todayISO(), companyName: item.companyName, applicantName: "", appNo: "",
+          workType: item.workType, phone: item.phone || "", status: "RECEIVED",
+          priority: item.priority || "MEDIUM", waitingOn: "", followUpDate: "", expiryDate: "",
+          remarks: `Cloned from ${item.applicantName}`, createdBy: currentUser.uid,
+          createdByName: userProfile.name || currentUser.email, createdAt: serverTimestamp()
+        });
+        toast("Cloned task — edit Applicant Name & App No.");
+      });
+      document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => {
+        const a = appsData.find(x => x.id === b.dataset.edit);
+        if (!a) return;
+        appId.value = a.id; appDate.value = a.date || todayISO(); appCompany.value = a.companyName || "";
+        appApplicant.value = a.applicantName || ""; appNo.value = a.appNo || ""; appWorkType.value = a.workType || "";
+        appPhone.value = a.phone || ""; appStatus.value = a.status || "RECEIVED"; appPriority.value = a.priority || "MEDIUM";
+        appWaitingOn.value = a.waitingOn || ""; appFollowUp.value = a.followUpDate || ""; appExpiry.value = a.expiryDate || "";
+        appRemarks.value = a.remarks || "";
+        document.getElementById("appModalTitle").textContent = "Edit Application";
+        openModal("appModal");
+      });
+      document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+        if (!confirm("Delete this application permanently?")) return;
+        await deleteDoc(doc(db, "applications", b.dataset.del));
+        toast("Application deleted.");
+      });
+      document.querySelectorAll("[data-status-id]").forEach(sel => sel.onchange = async () => {
+        const id = sel.dataset.statusId;
+        const a = appsData.find(x => x.id === id);
+        const newStatus = sel.value;
+        await updateDoc(doc(db, "applications", id), { status: newStatus, updatedAt: serverTimestamp() });
+        await addDoc(collection(db, "applications", id, "history"), {
+          previousStatus: a.status, newStatus, changedBy: userProfile.name || currentUser.email, createdAt: serverTimestamp()
+        });
+        toast(`Status updated to ${newStatus}`);
+        if (["DONE","COLLECTED"].includes(newStatus) && confirm("Create a renewal reminder note for 11 months ahead?")) {
+          const dt = new Date(); dt.setMonth(dt.getMonth() + 11);
+          await addDoc(collection(db, "notes"), {
+            title: `Renewal: ${a.companyName} - ${a.applicantName} (${a.workType})`,
+            details: `Auto-created from completed application ${a.appNo || ""}`,
+            reminderDate: dt.toISOString().slice(0, 10), pinned: false, completed: false,
+            createdBy: currentUser.uid, createdAt: serverTimestamp()
+          });
+          toast("Renewal note created in Future Works.");
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function renderReminders() {
+      const today = todayISO();
+      const fuList = appsData.filter(a => a.followUpDate && !["DONE","COLLECTED"].includes(a.status))
+        .sort((a, b) => a.followUpDate.localeCompare(b.followUpDate));
+      document.getElementById("followUpQueue").innerHTML = fuList.length
+        ? fuList.map(a => `
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 p-3">
+            <div>
+              <p class="text-xs font-semibold text-slate-800">${a.applicantName} • ${a.companyName}</p>
+              <p class="text-[11px] ${a.followUpDate < today ? "font-semibold text-rose-600" : "text-slate-500"}">${a.followUpDate} • ${a.workType}</p>
+            </div>
+            <div class="flex gap-1">
+              <button data-snooze="${a.id}" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-700">+1 Day</button>
+              <button data-wa="${a.id}" class="rounded-lg bg-emerald-50 px-2 py-1 text-[10px] font-semibold text-emerald-700">WA</button>
+            </div>
+          </div>`).join("")
+        : `<p class="text-xs text-slate-400">No active follow-ups scheduled.</p>`;
+
+      document.querySelectorAll("[data-snooze]").forEach(b => b.onclick = async () => {
+        const a = appsData.find(x => x.id === b.dataset.snooze);
+        const d = new Date(a.followUpDate || today); d.setDate(d.getDate() + 1);
+        await updateDoc(doc(db, "applications", a.id), { followUpDate: d.toISOString().slice(0, 10) });
+        toast("Snoozed +1 day.");
+      });
+      document.querySelectorAll("#followUpQueue [data-wa]").forEach(b => b.onclick = () => {
+        const item = appsData.find(x => x.id === b.dataset.wa);
+        if (item) openWaModal(item);
+      });
+
+      const in30 = new Date(); in30.setDate(in30.getDate() + 30);
+      const cut = in30.toISOString().slice(0, 10);
+      const exp = appsData.filter(a => a.expiryDate && a.expiryDate <= cut).sort((a,b) => a.expiryDate.localeCompare(b.expiryDate));
+      document.getElementById("expiryQueue").innerHTML = exp.length
+        ? exp.map(a => `
+          <div class="rounded-xl border border-amber-200 bg-amber-50 p-3">
+            <p class="text-xs font-semibold text-slate-800">${a.applicantName} • ${a.workType}</p>
+            <p class="text-[11px] font-semibold text-amber-800">Expires: ${a.expiryDate}</p>
+          </div>`).join("")
+        : `<p class="text-xs text-slate-400">No documents expiring within 30 days.</p>`;
+    }
+
+    function renderNotes() {
+      const sorted = [...notesData].sort((a, b) => {
+        if (!!a.completed !== !!b.completed) return a.completed ? 1 : -1;
+        if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+        return 0;
+      });
+      document.getElementById("notesGrid").innerHTML = sorted.length
+        ? sorted.map(n => `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs ${n.pinned ? "ring-2 ring-sky-200" : ""} ${n.completed ? "opacity-60" : ""}">
+            <div class="mb-2 flex items-start justify-between gap-2">
+              <label class="flex flex-1 cursor-pointer items-start gap-2">
+                <input type="checkbox" data-toggle-note="${n.id}" ${n.completed ? "checked" : ""} class="mt-1 rounded border-slate-300 text-sky-600" />
+                <span class="text-sm font-bold text-slate-900 ${n.completed ? "text-slate-400 line-through" : ""}">${n.title}</span>
+              </label>
+              <button data-pin="${n.id}" class="text-xs ${n.pinned ? "font-bold text-sky-600" : "text-slate-400"}">${n.pinned ? "Pinned" : "Pin"}</button>
+            </div>
+            ${n.details ? `<p class="mb-2 text-xs text-slate-600">${n.details}</p>` : ""}
+            ${n.reminderDate ? `<p class="text-[11px] font-medium text-sky-700">Remind: ${n.reminderDate}</p>` : ""}
+            <div class="mt-3 flex justify-end gap-2 border-t border-slate-100 pt-2">
+              <button data-convert="${n.id}" class="rounded-lg bg-sky-50 px-2 py-1 text-[11px] font-semibold text-sky-700">→ Convert</button>
+              <button data-delnote="${n.id}" class="rounded-lg bg-rose-50 px-2 py-1 text-[11px] font-semibold text-rose-700">Delete</button>
+            </div>
+          </div>`).join("")
+        : `<p class="text-xs text-slate-400">No future notes yet. Type above and press Enter.</p>`;
+
+      document.querySelectorAll("[data-toggle-note]").forEach(cb => cb.onchange = async () => {
+        await updateDoc(doc(db, "notes", cb.dataset.toggleNote), { completed: cb.checked });
+      });
+      document.querySelectorAll("[data-pin]").forEach(b => b.onclick = async () => {
+        const n = notesData.find(x => x.id === b.dataset.pin);
+        await updateDoc(doc(db, "notes", n.id), { pinned: !n.pinned });
+      });
+      document.querySelectorAll("[data-delnote]").forEach(b => b.onclick = async () => {
+        await deleteDoc(doc(db, "notes", b.dataset.delnote));
+        toast("Note deleted.");
+      });
+      document.querySelectorAll("[data-convert]").forEach(b => b.onclick = async () => {
+        const n = notesData.find(x => x.id === b.dataset.convert);
+        await addDoc(collection(db, "applications"), {
+          date: todayISO(), companyName: n.title, applicantName: n.title, appNo: "",
+          workType: "FOLLOW UP", phone: "", status: "RECEIVED", priority: "MEDIUM",
+          waitingOn: "", followUpDate: n.reminderDate || "", expiryDate: "",
+          remarks: n.details || "", createdBy: currentUser.uid,
+          createdByName: userProfile.name || currentUser.email, createdAt: serverTimestamp()
+        });
+        await deleteDoc(doc(db, "notes", n.id));
+        toast("Converted note into application.");
+        switchTab("applications");
+      });
+    }
+
+    function renderCustomers() {
+      document.getElementById("customersList").innerHTML = customersData.length
+        ? customersData.map(c => {
+            const cnt = appsData.filter(a => (a.companyName || "").toLowerCase() === (c.companyName || "").toLowerCase()).length;
+            return `<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+              <div class="flex items-start justify-between">
+                <p class="text-sm font-bold text-slate-900">${c.companyName}</p>
+                <span class="rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-semibold text-sky-700">${cnt} apps</span>
+              </div>
+              <p class="text-xs text-slate-500">${c.contactPerson || ""}</p>
+              <p class="mt-2 text-xs text-slate-700">${c.phone || ""} ${c.email ? `• ${c.email}` : ""}</p>
+            </div>`;
+          }).join("")
+        : `<p class="text-xs text-slate-400">No customers saved yet.</p>`;
+    }
+
+    function renderAccounts() {
+      const totalInFils = paymentsData.reduce((s, p) => s + Number(p.amountFils || 0), 0);
+      const totalOutFils = expensesData.reduce((s, e) => s + Number(e.amountFils || 0), 0);
+      const netFils = totalInFils - totalOutFils;
+      document.getElementById("accountsSummary").innerHTML = `
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4"><p class="text-xs font-medium text-emerald-700">Total Collections</p><p class="mt-1 text-2xl font-bold text-emerald-900">${fmtAED(totalInFils)}</p></div>
+        <div class="rounded-2xl border border-rose-200 bg-rose-50/60 p-4"><p class="text-xs font-medium text-rose-700">Total Expenses</p><p class="mt-1 text-2xl font-bold text-rose-900">${fmtAED(totalOutFils)}</p></div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-medium text-slate-500">Net Balance</p><p class="mt-1 text-2xl font-bold text-slate-900">${fmtAED(netFils)}</p></div>`;
+
+      document.getElementById("paymentsList").innerHTML = paymentsData.length
+        ? paymentsData.map(p => `<div class="flex items-center justify-between py-2"><div><p class="font-semibold text-slate-800">${p.customer}</p><p class="text-[11px] text-slate-500">${p.date} • ${p.method} ${p.ref ? `• ${p.ref}` : ""}</p></div><span class="font-bold text-emerald-700">${fmtAED(p.amountFils)}</span></div>`).join("")
+        : `<p class="py-3 text-slate-400">No payments recorded yet.</p>`;
+
+      document.getElementById("expensesList").innerHTML = expensesData.length
+        ? expensesData.map(e => `<div class="flex items-center justify-between py-2"><div><p class="font-semibold text-slate-800">${e.description}</p><p class="text-[11px] text-slate-500">${e.date} • ${e.category}</p></div><span class="font-bold text-rose-700">${fmtAED(e.amountFils)}</span></div>`).join("")
+        : `<p class="py-3 text-slate-400">No expenses recorded yet.</p>`;
+    }
+
+    function renderReports() {
+      const byStatus = {}; const byWork = {}; const byStaff = {};
+      appsData.forEach(a => {
+        byStatus[a.status] = (byStatus[a.status] || 0) + 1;
+        byWork[a.workType || "Other"] = (byWork[a.workType || "Other"] || 0) + 1;
+        byStaff[a.createdByName || "Staff"] = (byStaff[a.createdByName || "Staff"] || 0) + 1;
+      });
+      const renderMap = (m) => Object.keys(m).length
+        ? Object.entries(m).sort((a,b) => b[1]-a[1]).map(([k,v]) => `<div class="flex justify-between"><span>${k}</span><strong>${v}</strong></div>`).join("")
+        : `<p class="text-slate-400">No data yet.</p>`;
+      document.getElementById("reportByStatus").innerHTML = renderMap(byStatus);
+      document.getElementById("reportByWorkType").innerHTML = renderMap(byWork);
+      document.getElementById("reportByStaff").innerHTML = renderMap(byStaff);
+    }
+
+    // Quick-Add Note Controls
+    document.querySelectorAll(".qdate-btn").forEach(btn => {
+      btn.onclick = () => {
+        const d = new Date(); d.setDate(d.getDate() + Number(btn.dataset.qdate));
+        document.getElementById("quickNoteDate").value = d.toISOString().slice(0, 10);
+        document.querySelectorAll(".qdate-btn").forEach(b => b.classList.remove("bg-sky-50","border-sky-300","text-sky-700","font-semibold"));
+        btn.classList.add("bg-sky-50","border-sky-300","text-sky-700","font-semibold");
+      };
+    });
+    document.querySelectorAll(".qtpl-btn").forEach(btn => btn.onclick = () => {
+      const inp = document.getElementById("quickNoteInput"); inp.value = btn.textContent; inp.focus();
+    });
+    document.getElementById("quickNoteForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("quickNoteInput").value.trim();
+      if (!title) return;
+      await addDoc(collection(db, "notes"), {
+        title, details: "", reminderDate: document.getElementById("quickNoteDate").value || "",
+        pinned: document.getElementById("quickNotePin").checked, completed: false,
+        createdBy: currentUser.uid, createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      document.querySelectorAll(".qdate-btn").forEach(b => b.classList.remove("bg-sky-50","border-sky-300","text-sky-700","font-semibold"));
+      toast("Note added.");
+    };
+
+    // Form Submits
+    document.getElementById("appForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const payload = {
+        date: appDate.value, companyName: appCompany.value.trim(), applicantName: appApplicant.value.trim(),
+        appNo: appNo.value.trim(), workType: appWorkType.value.trim(), phone: appPhone.value.trim(),
+        status: appStatus.value, priority: appPriority.value, waitingOn: appWaitingOn.value.trim(),
+        followUpDate: appFollowUp.value, expiryDate: appExpiry.value, remarks: appRemarks.value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      if (appId.value) {
+        await updateDoc(doc(db, "applications", appId.value), payload);
+        toast("Application updated.");
+      } else {
+        await addDoc(collection(db, "applications"), {
+          ...payload, createdBy: currentUser.uid, createdByName: userProfile.name || currentUser.email, createdAt: serverTimestamp()
+        });
+        toast("Application added.");
+      }
+      closeModal("appModal");
+    };
+
+    document.getElementById("custForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const name = custCompany.value.trim();
+      const phone = custPhone.value.trim();
+      const dup = customersData.some(c => (c.companyName || "").toLowerCase() === name.toLowerCase() || (phone && c.phone === phone));
+      if (dup && !confirm("A customer with the same name or phone already exists. Add anyway?")) return;
+      await addDoc(collection(db, "customers"), {
+        companyName: name, contactPerson: custContact.value.trim(), phone, email: custEmail.value.trim(),
+        createdBy: currentUser.uid, createdAt: serverTimestamp()
+      });
+      e.target.reset(); closeModal("custModal"); toast("Customer saved.");
+    };
+
+    document.getElementById("paymentForm").onsubmit = async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "payments"), {
+        customer: payCustomer.value.trim(), amountFils: toFils(payAmount.value),
+        date: payDate.value, method: payMethod.value, ref: payRef.value.trim(),
+        recordedBy: userProfile.name || currentUser.email, createdAt: serverTimestamp()
+      });
+      e.target.reset(); closeModal("paymentModal"); toast("Payment recorded.");
+    };
+
+    document.getElementById("expenseForm").onsubmit = async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "expenses"), {
+        description: expDesc.value.trim(), amountFils: toFils(expAmount.value),
+        date: expDate.value, category: expCat.value,
+        recordedBy: userProfile.name || currentUser.email, createdAt: serverTimestamp()
+      });
+      e.target.reset(); closeModal("expenseModal"); toast("Expense recorded.");
+    };
+
+    // Buttons & Events
+    const openNewApp = () => {
+      document.getElementById("appForm").reset();
+      appId.value = ""; appDate.value = todayISO(); appStatus.value = "RECEIVED"; appPriority.value = "MEDIUM";
+      document.getElementById("appModalTitle").textContent = "New Application";
+      openModal("appModal");
+    };
+    document.getElementById("openNewAppBtn").onclick = openNewApp;
+    document.getElementById("openNewAppBtnDash").onclick = openNewApp;
+    document.getElementById("openNewCustBtn").onclick = () => openModal("custModal");
+    document.getElementById("openNewPaymentBtn").onclick = () => { payDate.value = todayISO(); openModal("paymentModal"); };
+    document.getElementById("openNewExpenseBtn").onclick = () => { expDate.value = todayISO(); openModal("expenseModal"); };
+    document.getElementById("closeHistoryBtn").onclick = () => {
+      const dr = document.getElementById("historyDrawer"); dr.classList.add("hidden"); dr.classList.remove("flex");
+    };
+    document.getElementById("waSendBtn").onclick = () => {
+      if (!waPhoneActive) return toast("No valid phone number saved.");
+      window.open(`https://wa.me/${waPhoneActive}?text=${encodeURIComponent(document.getElementById("waText").value)}`, "_blank");
+      closeModal("waModal");
+    };
+
+    document.getElementById("globalSearch").oninput = renderApps;
+    document.getElementById("filterStatus").onchange = renderApps;
+    document.getElementById("filterPriority").onchange = renderApps;
+    document.getElementById("viewListBtn").onclick = () => {
+      viewMode = "list";
+      viewListBtn.className = "rounded-md bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700";
+      viewGridBtn.className = "rounded-md px-2.5 py-1 text-xs font-medium text-slate-600";
+      renderApps();
+    };
+    document.getElementById("viewGridBtn").onclick = () => {
+      viewMode = "grid";
+      viewGridBtn.className = "rounded-md bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700";
+      viewListBtn.className = "rounded-md px-2.5 py-1 text-xs font-medium text-slate-600";
+      renderApps();
+    };
+
+    const doExportCsv = () => {
+      const rows = [["Date","Company","Applicant","App No","Work Type","Status","Priority","Phone","Follow Up","Expiry","Remarks"]];
+      filteredApps().forEach(a => rows.push([a.date, a.companyName, a.applicantName, a.appNo, a.workType, a.status, a.priority, a.phone, a.followUpDate, a.expiryDate, a.remarks].map(v => `"${String(v || "").replace(/"/g, '""')}"`)));
+      const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = `al-samah-applications-${todayISO()}.csv`; a.click();
+    };
+    document.getElementById("exportCsvBtn").onclick = doExportCsv;
+    document.getElementById("reportExportCsvBtn").onclick = doExportCsv;
+    document.getElementById("printReportBtn").onclick = () => window.print();
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
