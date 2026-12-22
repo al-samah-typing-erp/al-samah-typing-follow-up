@@ -1262,10 +1262,9 @@
     document.getElementById("printReportBtn").onclick = () => window.print();
     // --- BOTTOM-RIGHT REMINDER POPUP ---
     function updateReminderPopup() {
-      console.log("POPUP CHECK:", { today: todayISO(), apps: appsData.length, notes: notesData, popup: !!document.getElementById("reminderPopup") });
       const today = todayISO();
       const dueApps = appsData.filter(a => a.status !== "COLLECTED" && a.status !== "DONE" && a.followUpDate && a.followUpDate <= today);
-      const dueNotes = notesData.filter(n => !n.done && n.remindDate && n.remindDate <= today);
+     const dueNotes = notesData.filter(n => !n.completed && n.reminderDate && n.reminderDate <= today);
       const popup = document.getElementById("reminderPopup");
       const list = document.getElementById("reminderPopupList");
       const title = document.getElementById("reminderPopupTitle");
@@ -1287,8 +1286,8 @@
       });
       dueNotes.forEach(n => {
         items.push(`<div class="rounded-lg border border-amber-100 bg-amber-50/50 px-2.5 py-2">
-          <div class="font-semibold text-slate-900">${n.text || "Note"}</div>
-          <div class="mt-0.5 text-[11px] text-amber-700">Future Work • Remind: ${n.remindDate}</div>
+          <div class="font-semibold text-slate-900">${n.title || "Note"}</div>
+       <div class="mt-0.5 text-[11px] text-amber-700">Future Work • Remind: ${n.reminderDate}</div>
         </div>`);
       });
       list.innerHTML = items.join("");
