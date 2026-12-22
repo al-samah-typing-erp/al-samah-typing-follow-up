@@ -1262,6 +1262,7 @@
     document.getElementById("printReportBtn").onclick = () => window.print();
     // --- BOTTOM-RIGHT REMINDER POPUP ---
     function updateReminderPopup() {
+      console.log("POPUP CHECK:", { today: todayISO(), apps: appsData.length, notes: notesData, popup: !!document.getElementById("reminderPopup") });
       const today = todayISO();
       const dueApps = appsData.filter(a => a.status !== "COLLECTED" && a.status !== "DONE" && a.followUpDate && a.followUpDate <= today);
       const dueNotes = notesData.filter(n => !n.done && n.remindDate && n.remindDate <= today);
