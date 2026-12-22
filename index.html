@@ -1051,6 +1051,7 @@
             ${n.details ? `<p class="mb-2 text-xs text-slate-600">${n.details}</p>` : ""}
             ${n.reminderDate ? `<p class="text-[11px] font-medium text-sky-700">Remind: ${n.reminderDate}</p>` : ""}
             <div class="mt-3 flex justify-end gap-2 border-t border-slate-100 pt-2">
+            <button data-editnote="${n.id}" class="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-200">Edit</button>
               <button data-convert="${n.id}" class="rounded-lg bg-sky-50 px-2 py-1 text-[11px] font-semibold text-sky-700">→ Convert</button>
               <button data-delnote="${n.id}" class="rounded-lg bg-rose-50 px-2 py-1 text-[11px] font-semibold text-rose-700">Delete</button>
             </div>
@@ -1068,6 +1069,20 @@
         await deleteDoc(doc(db, "notes", b.dataset.delnote));
         toast("Note deleted.");
       });
+            document.querySelectorAll("[data-editnote]").forEach(b => b.onclick = async () => {
+        const n = notesData.find(x => x.id === b.dataset.editnote);
+        if (!n) return;
+        const newTitle = prompt("Edit Future Work note:", n.title || "");
+        if (newTitle === null) return;
+        const newDate = prompt("Edit Reminder Date (YYYY-MM-DD):", n.reminderDate || "");
+        if (newDate === null) return;
+        await updateDoc(doc(db, "notes", n.id), {
+          title: newTitle.trim(),
+          reminderDate: newDate.trim()
+        });
+        toast("Note updated.");
+      });
+
       document.querySelectorAll("[data-convert]").forEach(b => b.onclick = async () => {
         const n = notesData.find(x => x.id === b.dataset.convert);
         await addDoc(collection(db, "applications"), {
