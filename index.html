@@ -622,7 +622,8 @@
     const statusOptions = STATUSES.map(s => `<option value="${s}">${s}</option>`).join("");
     document.getElementById("filterStatus").innerHTML = `<option value="ACTIVE">Active (not completed)</option><option value="ALL">All, including completed</option>` + statusOptions;
     document.getElementById("appStatus").innerHTML = statusOptions;
-
+    const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const safe = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "string" ? esc(v) : v]));
     // Edit, add or remove processes here. Steps are done in the order written.
     const PROCESSES = {
       "NEW TRADE LICENCE": ["Trade name", "MOA submission", "Real beneficiary", "Licence issue"],
@@ -750,8 +751,7 @@
       const last = new Date(Date.UTC(y, m + n, 0)).getUTCDate();
       return new Date(Date.UTC(y, m - 1 + n, Math.min(day, last))).toISOString().slice(0, 10);
     };
-    const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-    const safe = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "string" ? esc(v) : v]));
+   
 
     function toast(msg) {
       const el = document.getElementById("toast");
