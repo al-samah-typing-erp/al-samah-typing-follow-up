@@ -2,10 +2,11 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Al Samah Typing Management</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body { background: #f8fafc; color: #0f172a; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .status-pill { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 9999px; white-space: nowrap; }
@@ -14,6 +15,80 @@
       aside, header, .no-print { display: none !important; }
       body { background: #fff !important; }
     }
+
+    /* ===== AL SAMAH THEME: DESIGN A ===== */
+    html body{--teal:#0f6e5c;--line:#d1d5db;font-family:"Source Sans 3",system-ui,"Segoe UI",Tahoma,sans-serif;background:#f3f4f6;color:#111827;font-variant-numeric:tabular-nums}
+    html body .text-slate-400{color:#6b7280}
+    html body .text-slate-500{color:#4b5563}
+    html body .text-xs{font-size:13.5px;line-height:1.4}
+    html body .text-\[10px\],html body .text-\[11px\]{font-size:12.5px}
+    html body .rounded-2xl{border-radius:12px;border-color:#e5e7eb;box-shadow:none}
+    /* left menu */
+    html body aside.bg-white{background:#fff;border-color:var(--line)}
+    html body aside .nav-btn,html body aside #signOutBtn{color:#374151;font-size:15px;font-weight:600;padding-top:.65rem;padding-bottom:.65rem}
+    html body aside .nav-btn:hover{background:#f3f4f6}
+    html body aside .nav-btn.bg-sky-50{background:#e6f4f1;color:var(--teal);font-weight:700;box-shadow:inset 4px 0 0 var(--teal)}
+    html body .m-tab.bg-sky-50{background:#e6f4f1;color:var(--teal)}
+    /* buttons and fields */
+    html body :is(.bg-sky-600,.bg-sky-500):not(.pin-dot){background-color:var(--teal);border-radius:8px}
+    html body .text-sky-600,html body .text-sky-700{color:var(--teal)}
+    html body :is(input,select,textarea){border-color:#9ca3af;border-radius:10px;background-color:#fff}
+    html body :is(input,select,textarea,button):focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+    html body #globalSearch{max-width:32rem;padding:.7rem 1rem}
+    html body [data-wa]{background:#e7f6ec;color:#05603a;border-radius:8px;min-width:32px;min-height:32px}
+    /* large tinted summary tiles */
+    html body #kpiGrid{gap:12px}
+    html body #kpiGrid>div{border:0;border-radius:10px;padding:14px 18px;box-shadow:none;background:#fff;color:#111827}
+    html body #kpiGrid>div:nth-child(2){background:#fffaeb;color:#93370d}
+    html body #kpiGrid>div:nth-child(3){background:#eff6ff;color:#1d4ed8}
+    html body #kpiGrid>div:nth-child(4){background:#fef3f2;color:#b42318}
+    html body #kpiGrid>div>div{margin:0}
+    html body #kpiGrid :is(span,p,i,svg){color:inherit}
+    html body #kpiGrid span{font-size:15px;font-weight:600}
+    html body #kpiGrid p.mt-2{margin:0}
+    /* workflow stages */
+    html body #statusBreakdownBar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+    .stage{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:10px;background:#f3f4f6}
+    .stage strong{font-size:1.6rem;line-height:1.2;color:#6b7280}
+    .stage span{font-size:12px;font-weight:700;color:#374151}
+    .stage.has{background:#e6f4f1}
+    .stage.has strong{color:var(--teal)}
+    /* lists and table */
+    html body #dashRecentList>div{padding-top:14px;padding-bottom:14px}
+    html body #dashTodayFollowUps>div{background:#fef3f2;border:0}
+    html body #dashExpiringList>div{background:#fff;border-color:#fde68a}
+    html body .status-pill{border-radius:6px;font-size:12px;font-weight:700}
+    html body thead{background:#f9fafb;color:#374151}
+    html body tbody td{font-size:14px;padding-top:14px;padding-bottom:14px}
+    /* reminder popup starts as a small bar */
+    html body #reminderPopup{box-shadow:0 10px 28px rgba(17,24,39,.18)}
+    #reminderPopup>:first-child{cursor:pointer}
+    #reminderPopup.min>:not(:first-child){display:none}
+    @media print{html body{background:#fff}}
+    @media (max-width:640px){html body :is(input,select,textarea){font-size:16px}}
+    /* calm workflow tiles: white with a small colour dot */
+    html body #statusBreakdownBar .stage{background:#fff;border:1px solid #e5e7eb}
+    html body #statusBreakdownBar .stage:hover{background:#f9fafb}
+    html body #statusBreakdownBar .stage strong{color:#1f2937}
+    html body #statusBreakdownBar .stage:not(.has) strong{color:#9ca3af}
+    html body .stage span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--dot,#94a3b8)}
+    .stage[data-jump-status="IN PROGRESS"]{--dot:#5b8db8}
+    .stage[data-jump-status="WAITING FOR MEETING"]{--dot:#c99a4a}
+    .stage[data-jump-status="RETURNED"]{--dot:#c0605a}
+    .stage[data-jump-status="APPROVED"]{--dot:#5f9e82}
+    .stage[data-jump-status="CARD PRINTED"]{--dot:#7d80b5}
+    .stage[data-jump-status="DONE"]{--dot:#7d9a5c}
+    .stage[data-jump-status="COLLECTED"]{--dot:#8d77a8}
+    html body #kpiGrid>div,html body #kpiGrid>div:nth-child(n){background:#fff;border:1px solid #e5e7eb;color:#374151}
+    html body #kpiGrid>div:nth-child(4) p.text-3xl{color:#b42318}
+    /* job steps */
+    .steps{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+    .step{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:#f3f4f6;color:#6b7280}
+    .step.ok{background:#eaf3ee;color:#2f6b4f}
+    .step.now{background:#0f6e5c;color:#fff}
+    .step-btn{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:6px;border:1px solid #0f6e5c;color:#0f6e5c;background:#fff}
+    /* alerts open in full */
+    html body #reminderPopupList{max-height:min(55vh,460px)}
   </style>
 </head>
 <body class="min-h-screen overflow-x-hidden">
@@ -31,41 +106,10 @@
         </div>
       </div>
 
-      <!-- Mode Switch -->
-      <div class="mb-5 flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs font-semibold">
-        <button id="modePinBtn" type="button" class="flex-1 rounded-lg bg-white py-2 text-sky-700 shadow-xs">4-Digit PIN</button>
-        <button id="modeEmailBtn" type="button" class="flex-1 rounded-lg py-2 text-slate-500 hover:text-slate-700">Email & Password</button>
-      </div>
-
       <div id="loginError" class="mb-4 hidden rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"></div>
 
-      <!-- 4-DIGIT PIN SECTION -->
-      <div id="pinSection" class="space-y-4">
-        <p id="pinHint" class="text-center text-xs text-slate-500">Enter your 4-digit PIN to open the dashboard</p>
-        <div class="flex justify-center gap-3" id="pinDots">
-          <div class="pin-dot h-4 w-4 rounded-full border-2 border-slate-300 bg-white transition"></div>
-          <div class="pin-dot h-4 w-4 rounded-full border-2 border-slate-300 bg-white transition"></div>
-          <div class="pin-dot h-4 w-4 rounded-full border-2 border-slate-300 bg-white transition"></div>
-          <div class="pin-dot h-4 w-4 rounded-full border-2 border-slate-300 bg-white transition"></div>
-        </div>
-        <div class="grid grid-cols-3 gap-2.5 pt-2">
-          <button type="button" data-pin="1" class="pin-key rounded-xl border border-slate-200 bg-slate-50 py-3 text-lg font-bold text-slate-800 hover:bg-sky-50 hover:text-sky-700">1</button>
-          <button type="button" data-pin="2" class="pin-key rounded-xl border border-slate-200 bg-slate-50 py-3 text-lg font-bold text-slate-800 hover:bg-sky-50 hover:text-sky-700">2</button>
-          <button type="button" data-pin="3" class="pin-key rounded-xl border border-slate-200 bg-slate-50 py-3 text-lg font-bold text-slate-800 hover:bg-sky-50 hover:text-sky-700">3</button>
-          <button type="button" data-pin="4" class="pin-key rounded-xl border border-slate-200 bg-slate-50 py-3 text-lg font-bold text-slate-800 hover:bg-sky-50 hover:text-sky-700">4</button>
-          <button type="button" data-pin="5" class="pin-key rounded-xl border border-slate-200 bg-slate-50 py-3 text-lg font-bold text-slate-800 hover:bg-sky-50 hover:text-sky-700">5</button>
-          <button type="button" data-pin="6" class="pin-key rounded-xl border border-slate-200 bg-slate-50 py-3 text-lg font-bold text-slate-800 hover:bg-sky-50 hover:text-sky-700">6</button>
-          <button type="button" data-pin="7" class="pin-key rounded-xl border border-slate-200 bg-slate-50 py-3 text-lg font-bold text-slate-800 hover:bg-sky-50 hover:text-sky-700">7</button>
-          <button type="button" data-pin="8" class="pin-key rounded-xl border border-slate-200 bg-slate-50 py-3 text-lg font-bold text-slate-800 hover:bg-sky-50 hover:text-sky-700">8</button>
-          <button type="button" data-pin="9" class="pin-key rounded-xl border border-slate-200 bg-slate-50 py-3 text-lg font-bold text-slate-800 hover:bg-sky-50 hover:text-sky-700">9</button>
-          <button type="button" id="pinClearBtn" class="rounded-xl border border-slate-200 bg-white py-3 text-xs font-semibold text-slate-500 hover:bg-slate-100">Clear</button>
-          <button type="button" data-pin="0" class="pin-key rounded-xl border border-slate-200 bg-slate-50 py-3 text-lg font-bold text-slate-800 hover:bg-sky-50 hover:text-sky-700">0</button>
-          <button type="button" id="pinBackBtn" class="rounded-xl border border-slate-200 bg-white py-3 text-sm font-bold text-slate-600 hover:bg-slate-100">⌫</button>
-        </div>
-      </div>
-
       <!-- EMAIL & PASSWORD SECTION -->
-      <form id="loginForm" class="hidden space-y-4">
+      <form id="loginForm" class="space-y-4">
         <div>
           <label class="mb-1 block text-xs font-medium text-slate-700">Email</label>
           <input id="loginEmail" type="email" required placeholder="staff@alsamahtyping.ae"
@@ -138,6 +182,7 @@
             </div>
           </div>
         </div>
+        <button id="mSignOutBtn" class="rounded-lg border border-slate-200 px-2 py-1 text-xs text-slate-600 lg:hidden">Sign Out</button>
       </header>
 
       <!-- Mobile Tabs -->
@@ -157,7 +202,7 @@
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h1 id="greetingHeading" class="text-2xl font-bold tracking-tight text-slate-900">Good Morning!</h1>
-              <p class="text-sm text-slate-500">Live Firestore overview for Al Samah Typing Management.</p>
+              <p class="text-sm text-slate-500">Your requirement. Our follow-through.</p>
             </div>
             <button id="openNewAppBtnDash" class="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-700">
               <i data-lucide="plus" class="h-4 w-4"></i> Add Application
@@ -178,7 +223,7 @@
             </div>
             <div class="space-y-4">
               <div class="rounded-2xl border border-slate-200 bg-white p-5">
-                <h2 class="mb-3 text-sm font-semibold text-slate-900">Today's Follow-Ups</h2>
+                <h2 class="mb-3 text-sm font-semibold text-slate-900">Due Today & Overdue</h2>
                 <div id="dashTodayFollowUps" class="space-y-2 text-sm"></div>
               </div>
               <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
@@ -354,9 +399,12 @@
         <input type="hidden" id="appId" />
         <div><label class="text-xs font-medium text-slate-600">Date</label><input id="appDate" type="date" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
         <div><label class="text-xs font-medium text-slate-600">Company / Sponsor *</label><input id="appCompany" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
-        <div><label class="text-xs font-medium text-slate-600">Applicant Name *</label><input id="appApplicant" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Applicant Name</label><input id="appApplicant" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
         <div><label class="text-xs font-medium text-slate-600">Application / MB / DW No</label><input id="appNo" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
         <div><label class="text-xs font-medium text-slate-600">Work Type *</label><input id="appWorkType" required placeholder="e.g. RENEW EID" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-medium text-slate-600">Process</label><select id="appProcess" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"></select></div>
+        <div><label class="text-xs font-medium text-slate-600">Current step</label><select id="appStep" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"></select></div>
+        <div id="customStepsBox" class="hidden sm:col-span-2"><label class="text-xs font-medium text-slate-600">Your steps, separated by commas</label><input id="appCustomSteps" placeholder="Typing, Submission, Approval, Collection" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
         <div><label class="text-xs font-medium text-slate-600">Phone / WhatsApp</label><input id="appPhone" placeholder="05xxxxxxxx" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></div>
         <div>
           <label class="text-xs font-medium text-slate-600">Status</label>
@@ -477,7 +525,7 @@
     </div>
   </div>
   <!-- BOTTOM-RIGHT REMINDER POPUP -->
-  <div id="reminderPopup" class="fixed bottom-16 right-5 z-40 hidden w-80 max-w-[90vw] rounded-2xl border border-amber-200 bg-white shadow-xl">
+  <div id="reminderPopup" class="fixed bottom-3 left-3 right-3 z-40 hidden sm:left-auto sm:right-5 sm:bottom-16 sm:w-80 rounded-2xl border border-amber-200 bg-white shadow-xl">
     <div class="flex items-center justify-between border-b border-amber-100 bg-amber-50 px-4 py-2.5 rounded-t-2xl">
       <div class="flex items-center gap-2 text-xs font-bold text-amber-900">
         <i data-lucide="bell-ring" class="h-4 w-4 text-amber-600"></i>
@@ -499,7 +547,7 @@
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-auth.js";
     import {
       getFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc,
-      onSnapshot, query, orderBy, serverTimestamp
+      onSnapshot, query, orderBy, serverTimestamp, writeBatch
     } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -525,6 +573,7 @@
     let viewMode = "list";
     let unsubs = [];
     let waPhoneActive = "";
+    let popupDismissed = "";
 
        const STATUSES = ["RECEIVED","IN PROGRESS","WAITING FOR MEETING","RETURNED","APPROVED","CARD PRINTED","DONE","COLLECTED"];
     const STATUS_COLORS = {
@@ -534,9 +583,42 @@
       "RETURNED": "bg-rose-100 text-rose-700",
       "APPROVED": "bg-emerald-100 text-emerald-700",
       "CARD PRINTED": "bg-indigo-100 text-indigo-700",
-      "DONE": "bg-green-100 text-green-800",
-      "COLLECTED": "bg-teal-100 text-teal-800"
+      "DONE": "bg-lime-100 text-lime-800",
+      "COLLECTED": "bg-purple-100 text-purple-800"
     };
+
+    const statusOptions = STATUSES.map(s => `<option value="${s}">${s}</option>`).join("");
+    document.getElementById("filterStatus").innerHTML = `<option value="ACTIVE">Active (not completed)</option><option value="ALL">All, including completed</option>` + statusOptions;
+    document.getElementById("appStatus").innerHTML = statusOptions;
+
+    // Edit, add or remove processes here. Steps are done in the order written.
+    const PROCESSES = {
+      "NEW TRADE LICENCE": ["Trade name", "MOA submission", "Real beneficiary", "Licence issue"],
+      "TRADE LICENCE RENEWAL": ["Tenancy contract", "Approvals", "Renewal submission", "Payment", "Licence issue"],
+      "NEW EMPLOYMENT VISA": ["Work permit", "Entry permit", "Change status", "Medical test", "Emirates ID", "Labour contract", "Residence issue"],
+      "VISA RENEWAL": ["Work permit renewal", "Medical test", "Emirates ID", "Residence renewal", "Card collection"],
+      "FAMILY VISA": ["Entry permit", "Change status", "Medical test", "Emirates ID", "Residence issue"]
+    };
+    const stepsOf = a => a.process === "CUSTOM"
+      ? String(a.customSteps || "").split(",").map(x => x.trim()).filter(Boolean)
+      : PROCESSES[a.process] || [];
+    function fillSteps() {
+      const process = document.getElementById("appProcess").value;
+      document.getElementById("customStepsBox").classList.toggle("hidden", process !== "CUSTOM");
+      const steps = stepsOf({ process, customSteps: document.getElementById("appCustomSteps").value });
+      document.getElementById("appStep").innerHTML = steps.length
+        ? steps.map((n, k) => `<option value="${k}">${n}</option>`).join("") + `<option value="${steps.length}">All steps completed</option>`
+        : `<option value="0">-</option>`;
+    }
+    document.getElementById("appProcess").innerHTML = `<option value="">Single task (no steps)</option>` + Object.keys(PROCESSES).map(p => `<option>${p}</option>`).join("") + `<option value="CUSTOM">OTHER (type my own steps)</option>`;
+    document.getElementById("appProcess").onchange = fillSteps;
+    document.getElementById("appCustomSteps").onchange = fillSteps;
+    function stepsHtml(a) {
+      const steps = stepsOf(a);
+      if (!steps.length) return "";
+      const i = Number(a.stepIndex || 0);
+      return `<div class="steps">${steps.map((n, k) => `<span class="step ${k < i ? "ok" : k === i ? "now" : ""}">${k < i ? "✓ " : ""}${n}</span>`).join("")}${i < steps.length ? `<button data-step="${a.id}" class="step-btn">Mark ${steps[i]} done</button>` : ""}</div>`;
+    }
 
     const PRIORITY_COLORS = {
       "HIGH": "bg-rose-50 text-rose-700 border-rose-200",
@@ -546,7 +628,15 @@
 
     const fmtAED = (fils) => `AED ${(Number(fils || 0) / 100).toFixed(2)}`;
     const toFils = (aedStr) => Math.round(Number(aedStr || 0) * 100);
-    const todayISO = () => new Date().toISOString().slice(0, 10);
+    const todayISO = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dubai" }).format(new Date());
+    const addDays = (n, base = todayISO()) => { const d = new Date(base + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    const addMonths = (n, base = todayISO()) => {
+      const [y, m, day] = base.split("-").map(Number);
+      const last = new Date(Date.UTC(y, m + n, 0)).getUTCDate();
+      return new Date(Date.UTC(y, m - 1 + n, Math.min(day, last))).toISOString().slice(0, 10);
+    };
+    const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+    const safe = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "string" ? esc(v) : v]));
 
     function toast(msg) {
       const el = document.getElementById("toast");
@@ -556,11 +646,13 @@
     }
 
     function normalizeUaePhone(raw) {
-      const d = (raw || "").replace(/\D/g, "");
+      const s = String(raw || "").trim();
+      let d = s.replace(/\D/g, "");
       if (!d) return "";
-      if (d.startsWith("971")) return d;
-      if (d.startsWith("0")) return "971" + d.slice(1);
-      return "971" + d;
+      if (d.startsWith("00")) d = d.slice(2);
+      else if (/^0?5\d{8}$/.test(d)) d = "971" + d.replace(/^0/, "");
+      else if (!s.startsWith("+") && d.length < 11) return "";
+      return d.replace(/^9710/, "971");
     }
 
     function openWaModal(item) {
@@ -624,79 +716,10 @@
         errEl.classList.remove("hidden");
       }
     };
-    document.getElementById("signOutBtn").onclick = () => signOut(auth);
-        // --- 4-DIGIT PIN QUICK UNLOCK ---
-    const DEFAULT_PIN = "1234"; // Change this to your preferred 4-digit PIN
-    const pinSection = document.getElementById("pinSection");
-    const loginFormEl = document.getElementById("loginForm");
-    const modePinBtn = document.getElementById("modePinBtn");
-    const modeEmailBtn = document.getElementById("modeEmailBtn");
-    const pinDots = document.querySelectorAll(".pin-dot");
-    let pinEntry = "";
-
-    function setLoginMode(mode) {
-      document.getElementById("loginError").classList.add("hidden");
-      const isPin = mode === "pin";
-      pinSection.classList.toggle("hidden", !isPin);
-      loginFormEl.classList.toggle("hidden", isPin);
-      modePinBtn.className = isPin
-        ? "flex-1 rounded-lg bg-white py-2 text-sky-700 shadow-xs"
-        : "flex-1 rounded-lg py-2 text-slate-500 hover:text-slate-700";
-      modeEmailBtn.className = !isPin
-        ? "flex-1 rounded-lg bg-white py-2 text-sky-700 shadow-xs"
-        : "flex-1 rounded-lg py-2 text-slate-500 hover:text-slate-700";
-    }
-    modePinBtn.onclick = () => setLoginMode("pin");
-    modeEmailBtn.onclick = () => setLoginMode("email");
-
-    function updatePinDots() {
-      pinDots.forEach((dot, idx) => {
-        dot.classList.toggle("bg-sky-600", idx < pinEntry.length);
-        dot.classList.toggle("border-sky-600", idx < pinEntry.length);
-        dot.classList.toggle("bg-white", idx >= pinEntry.length);
-        dot.classList.toggle("border-slate-300", idx >= pinEntry.length);
-      });
-    }
-
-    async function handlePinSubmit() {
-      const savedPin = localStorage.getItem("alsamah_pin") || DEFAULT_PIN;
-      const errEl = document.getElementById("loginError");
-      if (pinEntry !== savedPin) {
-        errEl.textContent = "Incorrect 4-digit PIN.";
-        errEl.classList.remove("hidden");
-        pinEntry = "";
-        updatePinDots();
-        return;
-      }
-      errEl.classList.add("hidden");
-      if (auth.currentUser) {
-        // Already authenticated with Firebase — unlock dashboard directly
-        document.getElementById("loginView").classList.add("hidden");
-        document.getElementById("appView").classList.remove("hidden");
-        toast("Unlocked with PIN.");
-      } else {
-        // First time on this browser: sign in once with Email & Password
-        errEl.textContent = "First time on this device — please sign in once with Email & Password.";
-        errEl.classList.remove("hidden");
-        setLoginMode("email");
-      }
-      pinEntry = "";
-      updatePinDots();
-    }
-
-    document.querySelectorAll(".pin-key").forEach((btn) => {
-      btn.onclick = () => {
-        if (pinEntry.length >= 4) return;
-        pinEntry += btn.dataset.pin;
-        updatePinDots();
-        if (pinEntry.length === 4) setTimeout(handlePinSubmit, 120);
-      };
-    });
-    document.getElementById("pinClearBtn").onclick = () => { pinEntry = ""; updatePinDots(); };
-    document.getElementById("pinBackBtn").onclick = () => { pinEntry = pinEntry.slice(0, -1); updatePinDots(); };
-
-
-    onAuthStateChanged(auth, async (user) => {
+    const doSignOut = async () => { await signOut(auth); location.reload(); };
+    document.getElementById("signOutBtn").onclick = doSignOut;
+    document.getElementById("mSignOutBtn").onclick = doSignOut;
+        onAuthStateChanged(auth, async (user) => {
       unsubs.forEach(u => u());
       unsubs = [];
       if (!user) {
@@ -719,7 +742,8 @@
       document.getElementById("userNameLabel").textContent = userProfile.name || user.email;
       document.getElementById("userRoleLabel").textContent = userProfile.role || "employee";
       document.getElementById("userAvatar").textContent = (userProfile.name || "AS").slice(0, 2).toUpperCase();
-      document.getElementById("greetingHeading").textContent = `Good Morning, ${(userProfile.name || "Team").split(" ")[0]}!`;
+      const hr = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Dubai" }).format(new Date()));
+      document.getElementById("greetingHeading").textContent = `Good ${hr < 12 ? "Morning" : hr < 17 ? "Afternoon" : "Evening"}, ${(userProfile.name || "Team").split(" ")[0]}!`;
 
       const canSeeAccounts = userProfile.role === "admin" || userProfile.role === "manager";
       document.getElementById("navAccountsBtn").classList.toggle("hidden", !canSeeAccounts);
@@ -729,8 +753,9 @@
       document.getElementById("appView").classList.remove("hidden");
 
       unsubs.push(onSnapshot(query(collection(db, "applications"), orderBy("createdAt", "desc")), snap => {
-        appsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        appsData = snap.docs.map(d => ({ id: d.id, ...d.data() })).map(a => a.applicantName?.trim() === "-" ? { ...a, applicantName: "" } : a);
         renderAll();
+        renderCustomers();
         updateReminderPopup();
       }));
       unsubs.push(onSnapshot(query(collection(db, "notes"), orderBy("createdAt", "desc")), snap => {
@@ -760,10 +785,11 @@
       const st = document.getElementById("filterStatus").value;
       const pr = document.getElementById("filterPriority").value;
       return appsData.filter(a => {
-        if (st !== "ALL" && a.status !== st) return false;
+        if (st === "ACTIVE") { if (!q && ["DONE","COLLECTED"].includes(a.status)) return false; }
+        else if (st !== "ALL" && a.status !== st) return false;
         if (pr !== "ALL" && a.priority !== pr) return false;
         if (q) {
-          const hay = `${a.companyName} ${a.applicantName} ${a.appNo} ${a.workType} ${a.phone}`.toLowerCase();
+          const hay = [a.companyName, a.applicantName, a.appNo, a.workType, a.phone, a.remarks, a.waitingOn].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -802,7 +828,7 @@
 
       document.getElementById("statusBreakdownBar").innerHTML = STATUSES.map(s => {
         const cnt = appsData.filter(a => a.status === s).length;
-        return `<button data-jump-status="${s}" class="status-pill ${STATUS_COLORS[s]} border border-slate-200/70 hover:opacity-80">${s}: <strong>${cnt}</strong></button>`;
+        return `<button data-jump-status="${s}" class="stage ${cnt ? "has" : ""}"><strong>${cnt}</strong><span>${s}</span></button>`;
       }).join("");
       document.querySelectorAll("[data-jump-status]").forEach(b => b.onclick = () => {
         document.getElementById("filterStatus").value = b.dataset.jumpStatus;
@@ -812,10 +838,10 @@
 
       const recent = appsData.slice(0, 5);
       document.getElementById("dashRecentList").innerHTML = recent.length
-        ? recent.map(a => `
+        ? recent.map(safe).map(a => `
           <div class="flex items-center justify-between gap-2 py-2.5">
             <div class="min-w-0">
-              <p class="truncate font-semibold text-slate-800">${a.applicantName || "-"} <span class="font-normal text-slate-400">• ${a.companyName}</span></p>
+              <p class="truncate font-semibold text-slate-800">${a.companyName || "-"}${a.applicantName ? ` <span class="font-medium text-slate-500">• ${a.applicantName}</span>` : ""}</p>
               <p class="text-xs text-slate-500">${a.workType} ${a.appNo ? `• ${a.appNo}` : ""}</p>
             </div>
             <span class="status-pill ${STATUS_COLORS[a.status] || "bg-slate-100"}">${a.status}</span>
@@ -825,20 +851,19 @@
       const today = todayISO();
       const due = appsData.filter(a => a.followUpDate && a.followUpDate <= today && !["DONE", "COLLECTED"].includes(a.status));
       document.getElementById("dashTodayFollowUps").innerHTML = due.length
-        ? due.map(a => `
+        ? due.map(safe).map(a => `
           <div class="rounded-xl border border-slate-100 bg-slate-50 p-3">
-            <p class="text-xs font-semibold text-slate-800">${a.applicantName} (${a.workType})</p>
+            <p class="text-xs font-semibold text-slate-800">${a.applicantName || a.companyName} (${a.workType})</p>
             <p class="text-[11px] ${a.followUpDate < today ? "font-semibold text-rose-600" : "text-slate-600"}">Due: ${a.followUpDate}</p>
           </div>`).join("")
         : `<p class="text-xs text-slate-400">All caught up for today.</p>`;
 
-      const in30 = new Date(); in30.setDate(in30.getDate() + 30);
-      const cut = in30.toISOString().slice(0, 10);
+      const cut = addDays(30);
       const exp = appsData.filter(a => a.expiryDate && a.expiryDate <= cut).sort((a,b) => a.expiryDate.localeCompare(b.expiryDate));
       document.getElementById("dashExpiringList").innerHTML = exp.length
-        ? exp.slice(0, 4).map(a => `
+        ? exp.slice(0, 4).map(safe).map(a => `
           <div class="rounded-xl border border-amber-200 bg-white p-2.5">
-            <p class="text-xs font-semibold text-slate-800">${a.applicantName} • ${a.workType}</p>
+            <p class="text-xs font-semibold text-slate-800">${a.applicantName || a.companyName} • ${a.workType}</p>
             <p class="text-[11px] font-semibold text-amber-700">Expires: ${a.expiryDate}</p>
           </div>`).join("")
         : `<p class="text-xs text-amber-800/70">No documents expiring in 30 days.</p>`;
@@ -863,7 +888,7 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
-                ${list.map(a => `
+                ${list.map(safe).map(a => `
                   <tr class="${["DONE","COLLECTED"].includes(a.status) ? "row-done" : "hover:bg-slate-50"}">
                     <td class="whitespace-nowrap px-3 py-2.5 text-slate-500">${a.date || ""}</td>
                     <td class="px-3 py-2.5 font-semibold text-slate-800">${a.companyName || ""}</td>
@@ -871,7 +896,7 @@
                     <td class="whitespace-nowrap px-3 py-2.5 font-mono text-[11px]">
                       ${a.appNo ? `<button data-portal="${a.appNo}" class="text-sky-700 hover:underline">${a.appNo}</button>` : "-"}
                     </td>
-                <td class="px-3 py-2.5 text-slate-700">${a.workType || ""}${a.waitingOn ? `<div class="text-[10px] text-amber-700">Waiting: ${a.waitingOn}</div>` : ""}${a.remarks ? `<div class="mt-0.5 text-[11px] font-bold text-rose-600">Note: ${a.remarks}</div>` : ""}</td>
+                <td class="px-3 py-2.5 text-slate-700">${a.workType || ""}${stepsHtml(a)}${a.waitingOn ? `<div class="text-[10px] text-amber-700">Waiting: ${a.waitingOn}</div>` : ""}${a.remarks ? `<div class="mt-0.5 text-[11px] font-bold text-rose-600">Note: ${a.remarks}</div>` : ""}</td>
                     <td class="px-3 py-2.5"><span class="rounded border px-1.5 py-0.5 text-[10px] font-semibold ${PRIORITY_COLORS[a.priority] || ""}">${a.priority}</span></td>
                     <td class="px-3 py-2.5">
                       <select data-status-id="${a.id}" class="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] font-semibold ${STATUS_COLORS[a.status] || ""}">
@@ -884,7 +909,7 @@
                         <button data-clone="${a.id}" title="Clone" class="rounded p-1 text-sky-600 hover:bg-sky-50"><i data-lucide="copy" class="h-3.5 w-3.5"></i></button>
                         <button data-hist="${a.id}" title="History" class="rounded p-1 text-indigo-600 hover:bg-indigo-50"><i data-lucide="history" class="h-3.5 w-3.5"></i></button>
                         <button data-edit="${a.id}" title="Edit" class="rounded p-1 text-slate-600 hover:bg-slate-100"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
-                        ${userProfile?.role !== "employee" ? `<button data-del="${a.id}" title="Delete" class="rounded p-1 text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>` : ""}
+                        ${["admin","manager"].includes(userProfile?.role) ? `<button data-del="${a.id}" title="Delete" class="rounded p-1 text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>` : ""}
                       </div>
                     </td>
                   </tr>`).join("")}
@@ -894,7 +919,7 @@
       } else {
         container.innerHTML = `
           <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            ${list.map(a => `
+            ${list.map(safe).map(a => `
               <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs ${["DONE","COLLECTED"].includes(a.status) ? "ring-1 ring-emerald-200" : ""}">
                 <div class="mb-2 flex items-start justify-between gap-2">
                   <div>
@@ -903,7 +928,7 @@
                   </div>
                   <span class="status-pill ${STATUS_COLORS[a.status] || ""}">${a.status}</span>
                 </div>
-                <p class="text-xs font-medium text-slate-700">${a.workType}</p>
+                <p class="text-xs font-medium text-slate-700">${a.workType}</p>${stepsHtml(a)}
                   ${a.remarks ? `<div class="mt-1.5 rounded-md border border-rose-100 bg-rose-50 px-2 py-1 text-[11px] font-bold text-rose-600">Note: ${a.remarks}</div>` : ""}
                 <div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">
                   <span class="rounded border px-1.5 py-0.5 font-semibold ${PRIORITY_COLORS[a.priority] || ""}">${a.priority}</span>
@@ -922,6 +947,16 @@
       bindAppRowActions();
     }
 
+    function saveStatus(id, prev, next, extra = {}) {
+      const batch = writeBatch(db);
+      batch.update(doc(db, "applications", id), { ...extra, status: next, updatedAt: serverTimestamp() });
+      if (prev !== next) batch.set(doc(collection(db, "applications", id, "history")), {
+        previousStatus: prev || "", newStatus: next, changedBy: userProfile.name || currentUser.email,
+        changedByUid: currentUser.uid, createdAt: serverTimestamp()
+      });
+      return batch.commit();
+    }
+
     function bindAppRowActions() {
       document.querySelectorAll("[data-portal]").forEach(b => b.onclick = () => launchPortal(b.dataset.portal));
       document.querySelectorAll("[data-wa]").forEach(b => b.onclick = () => {
@@ -931,14 +966,14 @@
       document.querySelectorAll("[data-hist]").forEach(b => b.onclick = async () => {
         const a = appsData.find(x => x.id === b.dataset.hist);
         if (!a) return;
-        document.getElementById("historyTitle").textContent = `${a.applicantName} • ${a.companyName}`;
+        document.getElementById("historyTitle").textContent = `${a.applicantName || a.companyName} • ${a.companyName}`;
         document.getElementById("historyList").innerHTML = `<p class="text-slate-400">Loading...</p>`;
         const dr = document.getElementById("historyDrawer");
         dr.classList.remove("hidden"); dr.classList.add("flex");
         const snap = await getDocs(query(collection(db, "applications", a.id, "history"), orderBy("createdAt", "desc")));
         const rows = snap.docs.map(d => d.data());
         document.getElementById("historyList").innerHTML = rows.length
-          ? rows.map(r => `<div class="rounded-xl border border-slate-100 bg-slate-50 p-3"><p class="font-semibold text-slate-800">${r.previousValue || r.previousStatus || "NEW"} → ${r.newValue || r.newStatus}</p><p class="mt-1 text-[11px] text-slate-500">By ${r.changedBy || "Staff"}</p></div>`).join("")
+          ? rows.map(safe).map(r => `<div class="rounded-xl border border-slate-100 bg-slate-50 p-3"><p class="font-semibold text-slate-800">${r.previousValue || r.previousStatus || "NEW"} → ${r.newValue || r.newStatus}</p><p class="mt-1 text-[11px] text-slate-500">By ${r.changedBy || "Staff"}</p></div>`).join("")
           : `<p class="text-slate-400">No history entries yet.</p>`;
       });
       document.querySelectorAll("[data-clone]").forEach(b => b.onclick = async () => {
@@ -948,7 +983,7 @@
           date: todayISO(), companyName: item.companyName, applicantName: "", appNo: "",
           workType: item.workType, phone: item.phone || "", status: "RECEIVED",
           priority: item.priority || "MEDIUM", waitingOn: "", followUpDate: "", expiryDate: "",
-          remarks: `Cloned from ${item.applicantName}`, createdBy: currentUser.uid,
+          remarks: `Cloned from ${item.applicantName || item.companyName}`, createdBy: currentUser.uid,
           createdByName: userProfile.name || currentUser.email, createdAt: serverTimestamp()
         });
         toast("Cloned task — edit Applicant Name & App No.");
@@ -961,6 +996,7 @@
         appPhone.value = a.phone || ""; appStatus.value = a.status || "RECEIVED"; appPriority.value = a.priority || "MEDIUM";
         appWaitingOn.value = a.waitingOn || ""; appFollowUp.value = a.followUpDate || ""; appExpiry.value = a.expiryDate || "";
         appRemarks.value = a.remarks || "";
+        appProcess.value = a.process || ""; appCustomSteps.value = a.customSteps || ""; fillSteps(); appStep.value = String(a.stepIndex || 0);
         document.getElementById("appModalTitle").textContent = "Edit Application";
         openModal("appModal");
       });
@@ -969,21 +1005,33 @@
         await deleteDoc(doc(db, "applications", b.dataset.del));
         toast("Application deleted.");
       });
-      document.querySelectorAll("[data-status-id]").forEach(sel => sel.onchange = async () => {
-        const id = sel.dataset.statusId;
-        const a = appsData.find(x => x.id === id);
-        const newStatus = sel.value;
-        await updateDoc(doc(db, "applications", id), { status: newStatus, updatedAt: serverTimestamp() });
-        await addDoc(collection(db, "applications", id, "history"), {
-          previousStatus: a.status, newStatus, changedBy: userProfile.name || currentUser.email, createdAt: serverTimestamp()
+      document.querySelectorAll("[data-step]").forEach(b => b.onclick = async () => {
+        const a = appsData.find(x => x.id === b.dataset.step);
+        const steps = a ? stepsOf(a) : [];
+        if (!steps.length) return;
+        const i = Number(a.stepIndex || 0), last = i + 1 >= steps.length;
+        if (!confirm(`Mark "${steps[i]}" as done?`)) return;
+        b.disabled = true;
+        const batch = writeBatch(db);
+        batch.update(doc(db, "applications", a.id), { stepIndex: i + 1, status: last ? "DONE" : "IN PROGRESS", followUpDate: last ? "" : addDays(1), waitingOn: "", updatedAt: serverTimestamp() });
+        batch.set(doc(collection(db, "applications", a.id, "history")), {
+          previousStatus: `${steps[i]} done`, newStatus: last ? "DONE" : steps[i + 1],
+          changedBy: userProfile.name || currentUser.email, changedByUid: currentUser.uid, createdAt: serverTimestamp()
         });
-        toast(`Status updated to ${newStatus}`);
-        if (["DONE","COLLECTED"].includes(newStatus) && confirm("Create a renewal reminder note for 11 months ahead?")) {
-          const dt = new Date(); dt.setMonth(dt.getMonth() + 11);
+        await batch.commit();
+        toast(last ? "All steps done. Moved to completed." : `Next step: ${steps[i + 1]}`);
+      });
+      document.querySelectorAll("[data-status-id]").forEach(sel => sel.onchange = async () => {
+        const a = appsData.find(x => x.id === sel.dataset.statusId);
+        if (!a) return;
+        const next = sel.value, closed = ["DONE", "COLLECTED"];
+        await saveStatus(a.id, a.status, next);
+        toast(`Status updated to ${next}`);
+        if (closed.includes(next) && !closed.includes(a.status) && confirm("Create a renewal reminder note for 11 months ahead?")) {
           await addDoc(collection(db, "notes"), {
-            title: `Renewal: ${a.companyName} - ${a.applicantName} (${a.workType})`,
+            title: `Renewal: ${a.companyName} - ${a.applicantName || "-"} (${a.workType})`,
             details: `Auto-created from completed application ${a.appNo || ""}`,
-            reminderDate: dt.toISOString().slice(0, 10), pinned: false, completed: false,
+            reminderDate: addMonths(11), pinned: false, completed: false,
             createdBy: currentUser.uid, createdAt: serverTimestamp()
           });
           toast("Renewal note created in Future Works.");
@@ -997,10 +1045,10 @@
       const fuList = appsData.filter(a => a.followUpDate && !["DONE","COLLECTED"].includes(a.status))
         .sort((a, b) => a.followUpDate.localeCompare(b.followUpDate));
       document.getElementById("followUpQueue").innerHTML = fuList.length
-        ? fuList.map(a => `
+        ? fuList.map(safe).map(a => `
           <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 p-3">
             <div>
-              <p class="text-xs font-semibold text-slate-800">${a.applicantName} • ${a.companyName}</p>
+              <p class="text-xs font-semibold text-slate-800">${a.applicantName || a.companyName} • ${a.companyName}</p>
               <p class="text-[11px] ${a.followUpDate < today ? "font-semibold text-rose-600" : "text-slate-500"}">${a.followUpDate} • ${a.workType}</p>
             </div>
             <div class="flex gap-1">
@@ -1012,8 +1060,8 @@
 
       document.querySelectorAll("[data-snooze]").forEach(b => b.onclick = async () => {
         const a = appsData.find(x => x.id === b.dataset.snooze);
-        const d = new Date(a.followUpDate || today); d.setDate(d.getDate() + 1);
-        await updateDoc(doc(db, "applications", a.id), { followUpDate: d.toISOString().slice(0, 10) });
+        const base = a.followUpDate > today ? a.followUpDate : today;
+        await updateDoc(doc(db, "applications", a.id), { followUpDate: addDays(1, base) });
         toast("Snoozed +1 day.");
       });
       document.querySelectorAll("#followUpQueue [data-wa]").forEach(b => b.onclick = () => {
@@ -1021,13 +1069,12 @@
         if (item) openWaModal(item);
       });
 
-      const in30 = new Date(); in30.setDate(in30.getDate() + 30);
-      const cut = in30.toISOString().slice(0, 10);
+      const cut = addDays(30);
       const exp = appsData.filter(a => a.expiryDate && a.expiryDate <= cut).sort((a,b) => a.expiryDate.localeCompare(b.expiryDate));
       document.getElementById("expiryQueue").innerHTML = exp.length
-        ? exp.map(a => `
+        ? exp.map(safe).map(a => `
           <div class="rounded-xl border border-amber-200 bg-amber-50 p-3">
-            <p class="text-xs font-semibold text-slate-800">${a.applicantName} • ${a.workType}</p>
+            <p class="text-xs font-semibold text-slate-800">${a.applicantName || a.companyName} • ${a.workType}</p>
             <p class="text-[11px] font-semibold text-amber-800">Expires: ${a.expiryDate}</p>
           </div>`).join("")
         : `<p class="text-xs text-slate-400">No documents expiring within 30 days.</p>`;
@@ -1040,14 +1087,14 @@
         return 0;
       });
       document.getElementById("notesGrid").innerHTML = sorted.length
-        ? sorted.map(n => `
+        ? sorted.map(safe).map(n => `
           <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs ${n.pinned ? "ring-2 ring-sky-200" : ""} ${n.completed ? "opacity-60" : ""}">
             <div class="mb-2 flex items-start justify-between gap-2">
               <label class="flex flex-1 cursor-pointer items-start gap-2">
                 <input type="checkbox" data-toggle-note="${n.id}" ${n.completed ? "checked" : ""} class="mt-1 rounded border-slate-300 text-sky-600" />
                 <span class="text-sm font-bold text-slate-900 ${n.completed ? "text-slate-400 line-through" : ""}">${n.title}</span>
               </label>
-              <button data-pin="${n.id}" class="text-xs ${n.pinned ? "font-bold text-sky-600" : "text-slate-400"}">${n.pinned ? "Pinned" : "Pin"}</button>
+              <button data-pinnote="${n.id}" class="text-xs ${n.pinned ? "font-bold text-sky-600" : "text-slate-400"}">${n.pinned ? "Pinned" : "Pin"}</button>
             </div>
             ${n.details ? `<p class="mb-2 text-xs text-slate-600">${n.details}</p>` : ""}
             ${n.reminderDate ? `<p class="text-[11px] font-medium text-sky-700">Remind: ${n.reminderDate}</p>` : ""}
@@ -1062,11 +1109,12 @@
       document.querySelectorAll("[data-toggle-note]").forEach(cb => cb.onchange = async () => {
         await updateDoc(doc(db, "notes", cb.dataset.toggleNote), { completed: cb.checked });
       });
-      document.querySelectorAll("[data-pin]").forEach(b => b.onclick = async () => {
-        const n = notesData.find(x => x.id === b.dataset.pin);
-        await updateDoc(doc(db, "notes", n.id), { pinned: !n.pinned });
+      document.querySelectorAll("[data-pinnote]").forEach(b => b.onclick = async () => {
+        const n = notesData.find(x => x.id === b.dataset.pinnote);
+        if (n) await updateDoc(doc(db, "notes", n.id), { pinned: !n.pinned });
       });
       document.querySelectorAll("[data-delnote]").forEach(b => b.onclick = async () => {
+        if (!confirm("Delete this note?")) return;
         await deleteDoc(doc(db, "notes", b.dataset.delnote));
         toast("Note deleted.");
       });
@@ -1077,6 +1125,7 @@
         if (newTitle === null) return;
         const newDate = prompt("Edit Reminder Date (YYYY-MM-DD):", n.reminderDate || "");
         if (newDate === null) return;
+        if (!newTitle.trim() || (newDate.trim() && !/^\d{4}-\d{2}-\d{2}$/.test(newDate.trim()))) return toast("Enter a title and a date as YYYY-MM-DD.");
         await updateDoc(doc(db, "notes", n.id), {
           title: newTitle.trim(),
           reminderDate: newDate.trim()
@@ -1086,8 +1135,9 @@
 
       document.querySelectorAll("[data-convert]").forEach(b => b.onclick = async () => {
         const n = notesData.find(x => x.id === b.dataset.convert);
+        if (!n || !confirm("Convert this note into an application?")) return;
         await addDoc(collection(db, "applications"), {
-          date: todayISO(), companyName: n.title, applicantName: n.title, appNo: "",
+          date: todayISO(), companyName: n.title, applicantName: "", appNo: "",
           workType: "FOLLOW UP", phone: "", status: "RECEIVED", priority: "MEDIUM",
           waitingOn: "", followUpDate: n.reminderDate || "", expiryDate: "",
           remarks: n.details || "", createdBy: currentUser.uid,
@@ -1103,13 +1153,14 @@
       document.getElementById("customersList").innerHTML = customersData.length
         ? customersData.map(c => {
             const cnt = appsData.filter(a => (a.companyName || "").toLowerCase() === (c.companyName || "").toLowerCase()).length;
+            const v = safe(c);
             return `<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
               <div class="flex items-start justify-between">
-                <p class="text-sm font-bold text-slate-900">${c.companyName}</p>
+                <p class="text-sm font-bold text-slate-900">${v.companyName}</p>
                 <span class="rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-semibold text-sky-700">${cnt} apps</span>
               </div>
-              <p class="text-xs text-slate-500">${c.contactPerson || ""}</p>
-              <p class="mt-2 text-xs text-slate-700">${c.phone || ""} ${c.email ? `• ${c.email}` : ""}</p>
+              <p class="text-xs text-slate-500">${v.contactPerson || ""}</p>
+              <p class="mt-2 text-xs text-slate-700">${v.phone || ""} ${v.email ? `• ${v.email}` : ""}</p>
             </div>`;
           }).join("")
         : `<p class="text-xs text-slate-400">No customers saved yet.</p>`;
@@ -1125,11 +1176,11 @@
         <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-medium text-slate-500">Net Balance</p><p class="mt-1 text-2xl font-bold text-slate-900">${fmtAED(netFils)}</p></div>`;
 
       document.getElementById("paymentsList").innerHTML = paymentsData.length
-        ? paymentsData.map(p => `<div class="flex items-center justify-between py-2"><div><p class="font-semibold text-slate-800">${p.customer}</p><p class="text-[11px] text-slate-500">${p.date} • ${p.method} ${p.ref ? `• ${p.ref}` : ""}</p></div><span class="font-bold text-emerald-700">${fmtAED(p.amountFils)}</span></div>`).join("")
+        ? paymentsData.map(safe).map(p => `<div class="flex items-center justify-between py-2"><div><p class="font-semibold text-slate-800">${p.customer}</p><p class="text-[11px] text-slate-500">${p.date} • ${p.method} ${p.ref ? `• ${p.ref}` : ""}</p></div><span class="font-bold text-emerald-700">${fmtAED(p.amountFils)}</span></div>`).join("")
         : `<p class="py-3 text-slate-400">No payments recorded yet.</p>`;
 
       document.getElementById("expensesList").innerHTML = expensesData.length
-        ? expensesData.map(e => `<div class="flex items-center justify-between py-2"><div><p class="font-semibold text-slate-800">${e.description}</p><p class="text-[11px] text-slate-500">${e.date} • ${e.category}</p></div><span class="font-bold text-rose-700">${fmtAED(e.amountFils)}</span></div>`).join("")
+        ? expensesData.map(safe).map(e => `<div class="flex items-center justify-between py-2"><div><p class="font-semibold text-slate-800">${e.description}</p><p class="text-[11px] text-slate-500">${e.date} • ${e.category}</p></div><span class="font-bold text-rose-700">${fmtAED(e.amountFils)}</span></div>`).join("")
         : `<p class="py-3 text-slate-400">No expenses recorded yet.</p>`;
     }
 
@@ -1141,7 +1192,7 @@
         byStaff[a.createdByName || "Staff"] = (byStaff[a.createdByName || "Staff"] || 0) + 1;
       });
       const renderMap = (m) => Object.keys(m).length
-        ? Object.entries(m).sort((a,b) => b[1]-a[1]).map(([k,v]) => `<div class="flex justify-between"><span>${k}</span><strong>${v}</strong></div>`).join("")
+        ? Object.entries(m).sort((a,b) => b[1]-a[1]).map(([k,v]) => `<div class="flex justify-between"><span>${esc(k)}</span><strong>${v}</strong></div>`).join("")
         : `<p class="text-slate-400">No data yet.</p>`;
       document.getElementById("reportByStatus").innerHTML = renderMap(byStatus);
       document.getElementById("reportByWorkType").innerHTML = renderMap(byWork);
@@ -1151,8 +1202,7 @@
     // Quick-Add Note Controls
     document.querySelectorAll(".qdate-btn").forEach(btn => {
       btn.onclick = () => {
-        const d = new Date(); d.setDate(d.getDate() + Number(btn.dataset.qdate));
-        document.getElementById("quickNoteDate").value = d.toISOString().slice(0, 10);
+        document.getElementById("quickNoteDate").value = addDays(Number(btn.dataset.qdate));
         document.querySelectorAll(".qdate-btn").forEach(b => b.classList.remove("bg-sky-50","border-sky-300","text-sky-700","font-semibold"));
         btn.classList.add("bg-sky-50","border-sky-300","text-sky-700","font-semibold");
       };
@@ -1181,11 +1231,12 @@
         date: appDate.value, companyName: appCompany.value.trim(), applicantName: appApplicant.value.trim(),
         appNo: appNo.value.trim(), workType: appWorkType.value.trim(), phone: appPhone.value.trim(),
         status: appStatus.value, priority: appPriority.value, waitingOn: appWaitingOn.value.trim(),
+        process: appProcess.value, customSteps: appCustomSteps.value.trim(), stepIndex: Number(appStep.value || 0),
         followUpDate: appFollowUp.value, expiryDate: appExpiry.value, remarks: appRemarks.value.trim(),
         updatedAt: serverTimestamp()
       };
       if (appId.value) {
-        await updateDoc(doc(db, "applications", appId.value), payload);
+        await saveStatus(appId.value, appsData.find(x => x.id === appId.value)?.status, payload.status, payload);
         toast("Application updated.");
       } else {
         await addDoc(collection(db, "applications"), {
@@ -1229,10 +1280,23 @@
       e.target.reset(); closeModal("expenseModal"); toast("Expense recorded.");
     };
 
+    ["appForm", "custForm", "paymentForm", "expenseForm", "quickNoteForm"].forEach(id => {
+      const form = document.getElementById(id), save = form.onsubmit;
+      form.onsubmit = async e => {
+        e.preventDefault();
+        if (form.dataset.busy) return;
+        form.dataset.busy = "1";
+        try { await save(e); }
+        catch (err) { console.error(err); toast("Not saved: " + (err.code || err.message)); }
+        finally { delete form.dataset.busy; }
+      };
+    });
+    window.addEventListener("unhandledrejection", e => toast("Action failed: " + (e.reason?.code || e.reason?.message || "unknown error")));
+
     // Buttons & Events
     const openNewApp = () => {
       document.getElementById("appForm").reset();
-      appId.value = ""; appDate.value = todayISO(); appStatus.value = "RECEIVED"; appPriority.value = "MEDIUM";
+      appId.value = ""; appDate.value = todayISO(); fillSteps(); appStatus.value = "RECEIVED"; appPriority.value = "MEDIUM";
       document.getElementById("appModalTitle").textContent = "New Application";
       openModal("appModal");
     };
@@ -1266,22 +1330,22 @@
       renderApps();
     };
 
+    const cell = v => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
     const doExportCsv = () => {
       const rows = [["Date","Company","Applicant","App No","Work Type","Status","Priority","Phone","Follow Up","Expiry","Remarks"]];
-      filteredApps().forEach(a => rows.push([a.date, a.companyName, a.applicantName, a.appNo, a.workType, a.status, a.priority, a.phone, a.followUpDate, a.expiryDate, a.remarks].map(v => `"${String(v || "").replace(/"/g, '""')}"`)));
-      const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+      (document.getElementById("filterStatus").value === "ACTIVE" ? appsData : filteredApps()).forEach(a => rows.push([a.date, a.companyName, a.applicantName, a.appNo, a.workType, a.status, a.priority, a.phone, a.followUpDate, a.expiryDate, a.remarks].map(cell)));
+      const blob = new Blob(["\uFEFF" + rows.map(r => r.join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = `al-samah-applications-${todayISO()}.csv`; a.click();
     };
     document.getElementById("exportCsvBtn").onclick = doExportCsv;
     document.getElementById("reportExportCsvBtn").onclick = doExportCsv;
     document.getElementById("printReportBtn").onclick = () => window.print();
+    if (matchMedia("(max-width: 767px)").matches) document.getElementById("viewGridBtn").click();
     // --- BOTTOM-RIGHT REMINDER POPUP ---
        function updateReminderPopup() {
       const today = todayISO();
-      const tom = new Date();
-      tom.setDate(tom.getDate() + 1);
-      const tomorrow = tom.toISOString().slice(0, 10);
+      const tomorrow = addDays(1);
 
       const dueApps = appsData.filter(a => a.status !== "COLLECTED" && a.status !== "DONE" && a.followUpDate && a.followUpDate <= tomorrow);
       const dueNotes = notesData.filter(n => !n.completed && n.reminderDate && n.reminderDate <= tomorrow);
@@ -1296,9 +1360,12 @@
         return;
       }
 
-      title.textContent = `${total} Alert${total > 1 ? "s" : ""} (Due / Tomorrow)`;
+      popup.dataset.sig = [...dueApps, ...dueNotes].map(x => x.id).join();
+      if (popup.dataset.sig === popupDismissed) return popup.classList.add("hidden");
+
+      title.textContent = `${total} Alert${total > 1 ? "s" : ""} due`;
       const items = [];
-      dueApps.forEach(a => {
+      dueApps.map(safe).forEach(a => {
         const isTom = a.followUpDate === tomorrow;
         const badge = isTom ? "Tomorrow" : (a.followUpDate === today ? "Today" : "Overdue");
          const remarkLine = a.remarks ? `<div class="mt-1 text-[11px] font-bold text-rose-600">Note: ${a.remarks}</div>` : "";
@@ -1308,7 +1375,7 @@
           ${remarkLine}
         </div>`);
       });
-      dueNotes.forEach(n => {
+      dueNotes.map(safe).forEach(n => {
         const isTom = n.reminderDate === tomorrow;
         const badge = isTom ? "Tomorrow" : (n.reminderDate === today ? "Today" : "Overdue");
         items.push(`<div class="rounded-lg border border-amber-100 bg-amber-50/50 px-2.5 py-2">
@@ -1321,8 +1388,11 @@
       lucide.createIcons();
     }
 
+    document.getElementById("reminderPopup").firstElementChild.onclick = e => {
+      if (!e.target.closest("button")) document.getElementById("reminderPopup").classList.toggle("min");
+    };
     document.getElementById("closeReminderPopupBtn").onclick = () => {
-      document.getElementById("reminderPopup").classList.add("hidden");
+      const p = document.getElementById("reminderPopup"); popupDismissed = p.dataset.sig; p.classList.add("hidden");
     };
     document.getElementById("openRemindersFromPopupBtn").onclick = () => {
       document.getElementById("reminderPopup").classList.add("hidden");
